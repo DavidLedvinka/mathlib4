@@ -70,9 +70,8 @@ lemma uintegral_le_lintegral (hg : Measurable g) (hfg : f ≤ g) :
   exact iInf_le_of_le g <| iInf_le_of_le hg <| iInf_le _ hfg
 
 lemma uintegral_lt_iff {r : ℝ≥0∞} :
-    ∫⁺ x, f x ∂μ < r ↔
-      ∃ g : α → ℝ≥0∞, Measurable g ∧ f ≤ g ∧ ∫⁻ x, g x ∂μ < r := by
-  simp only [uintegral_def, iInf_lt_iff, exists_prop]
+    ∫⁺ x, f x ∂μ < r ↔ ∃ g : α → ℝ≥0∞, Measurable g ∧ f ≤ g ∧ ∫⁻ x, g x ∂μ < r := by
+  simp [uintegral_def, iInf_lt_iff, and_left_comm]
 
 lemma uintegral_le_lintegral_ae (hg : AEMeasurable g μ) (hfg : f ≤ᵐ[μ] g) :
     ∫⁺ x, f x ∂μ ≤ ∫⁻ x, g x ∂μ := by
@@ -189,15 +188,15 @@ theorem iSup_uintegral_le {ι : Sort*} (f : ι → α → ℝ≥0∞) :
 
 theorem iSup₂_uintegral_le {ι : Sort*} {ι' : ι → Sort*} (f : ∀ i, ι' i → α → ℝ≥0∞) :
     ⨆ (i) (j), ∫⁺ a, f i j a ∂μ ≤ ∫⁺ a, ⨆ (i) (j), f i j a ∂μ := by
-  simpa only [← iSup_apply] using (monotone_uintegral μ).le_map_iSup₂ f
+  simpa [← iSup_apply] using (monotone_uintegral μ).le_map_iSup₂ f
 
 theorem le_iInf_uintegral {ι : Sort*} (f : ι → α → ℝ≥0∞) :
     ∫⁺ a, ⨅ i, f i a ∂μ ≤ ⨅ i, ∫⁺ a, f i a ∂μ := by
-  simpa only [← iInf_apply] using (monotone_uintegral μ).map_iInf_le
+  simpa [← iInf_apply] using (monotone_uintegral μ).map_iInf_le
 
 theorem le_iInf₂_uintegral {ι : Sort*} {ι' : ι → Sort*} (f : ∀ i, ι' i → α → ℝ≥0∞) :
     ∫⁺ a, ⨅ (i) (h : ι' i), f i h a ∂μ ≤ ⨅ (i) (h : ι' i), ∫⁺ a, f i h a ∂μ := by
-  simpa only [← iInf_apply] using (monotone_uintegral μ).map_iInf₂_le f
+  simpa [← iInf_apply] using (monotone_uintegral μ).map_iInf₂_le f
 
 theorem uintegral_mono_ae {f g : α → ℝ≥0∞} (h : f ≤ᵐ[μ] g) :
     ∫⁺ a, f a ∂μ ≤ ∫⁺ a, g a ∂μ := by
