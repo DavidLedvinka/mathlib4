@@ -5772,6 +5772,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+public import Mathlib.MeasureTheory.Integral.Lebesgue.MonotoneConvergence
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Norm
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 public import Mathlib.MeasureTheory.Integral.LebesgueNormedSpace
@@ -5792,6 +5793,7 @@ public import Mathlib.MeasureTheory.Integral.SetToL1.Function
 public import Mathlib.MeasureTheory.Integral.SetToL1.L1
 public import Mathlib.MeasureTheory.Integral.SetToL1.SimpleFunc
 public import Mathlib.MeasureTheory.Integral.TorusIntegral
+public import Mathlib.MeasureTheory.Integral.UpperLebesgue.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Card
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions

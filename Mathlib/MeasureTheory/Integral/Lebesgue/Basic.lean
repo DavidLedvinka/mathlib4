@@ -370,6 +370,22 @@ theorem setLIntegral_pos_iff {f : α → ℝ≥0∞} (hf : Measurable f) {s : Se
     0 < ∫⁻ a in s, f a ∂μ ↔ 0 < μ (Function.support f ∩ s) := by
   rw [lintegral_pos_iff_support hf, Measure.restrict_apply (measurableSet_support hf)]
 
+theorem ae_lt_top' {mα : MeasurableSpace α} {μ : Measure α} {f : α → ℝ≥0∞}
+    (hf : AEMeasurable f μ) (h2f : ∫⁻ x, f x ∂μ ≠ ∞) : ∀ᵐ x ∂μ, f x < ∞ := by
+  have h : ∞ * μ {x | f x = ∞} ≤ ∫⁻ x, f x ∂μ := by
+    calc
+      _ = ∫⁻ _ in {x | f x = ∞}, ∞ ∂μ := (setLIntegral_const _ _).symm
+      _ ≤ ∫⁻ x in {x | f x = ∞}, f x ∂μ :=
+        setLIntegral_mono_ae hf.restrict (Eventually.of_forall fun _ hx ↦ hx.ge)
+      _ ≤ _ := setLIntegral_le_lintegral _ _
+  simpa [ae_iff, ENNReal.not_lt_top, ENNReal.mul_lt_top_iff] using h.trans_lt h2f.lt_top
+
+theorem ae_lt_top {mα : MeasurableSpace α} {μ : Measure α} {f : α → ℝ≥0∞}
+    (hf : Measurable f) (h2f : ∫⁻ x, f x ∂μ ≠ ∞) :
+    ∀ᵐ x ∂μ, f x < ∞ :=
+  ae_lt_top' hf.aemeasurable h2f
+
+
 end
 
 /-- If `f` has finite integral, then `∫⁻ x in s, f x ∂μ` is absolutely continuous in `s`: it tends
