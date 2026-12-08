@@ -470,6 +470,30 @@ def getLocalTheorems (funPropDecl : FunPropDecl) (funOrigin : Origin)
 
   return thms
 
+/-- Close a function property with a local hypothesis, possibly specialized to arguments
+determined by the goal. For example, `h : ∀ i, Continuous (fun x ↦ f i (g x))` can prove
+continuity of the whole composition at a given `i`. -/
+private def matchLocalHyp? (e : Expr) (decl : FunPropDecl) (f : Expr) : MetaM (Option Result) := do
+  if e.hasMVar then return none
+  let head := f.getLambdaBody.getAppFn'
+  (← getLCtx).findDeclRevM? fun hyp => do
+    if hyp.isImplementationDetail then return none
+    let type ← instantiateMVars hyp.type
+    let body := type.getForallBody
+    unless body.isAppOfArity decl.funPropName e.getAppNumArgs do return none
+    -- Many hypotheses can concern the same property but different local functions.
+    match head, (body.getArg! decl.funArgId).getLambdaBody.getAppFn' with
+    | .fvar f, .fvar g =>
+      if f != g && !(← f.isLetVar) && !(← g.isLetVar) then return none
+    | _, _ => pure ()
+    withNewMCtxDepth <| withReducible do
+      let (args, _, conclusion) ← forallMetaTelescope type
+      unless ← isDefEq conclusion e do return none
+      let proof ← instantiateMVars (mkAppN hyp.toExpr args)
+      if proof.hasMVar then return none
+      trace[Meta.Tactic.fun_prop] "using local hypothesis {proof}"
+      return some ⟨proof⟩
+
 /-- Try to apply *function theorems* `thms` to `e`. -/
 def tryTheorems (funPropDecl : FunPropDecl) (e : Expr) (fData : FunctionData)
     (thms : Array FunctionTheorem) (funProp : Expr → FunPropM (Option Result)) :
@@ -615,6 +639,13 @@ def cacheResult (e : Expr) (r : Result) : FunPropM Result := do -- return proof?
 def cacheFailure (e : Expr) : FunPropM Unit := do -- return proof?
   modify (fun s => { s with failureCache := s.failureCache.insert e })
 
+/-- A new local assumption can prove a previously failed goal. Proofs found using that
+assumption are valid only within its scope. -/
+private def withLocalCache {α : Type} (x : FunPropM α) : FunPropM α := do
+  let { cache, failureCache, .. } ← get
+  modify fun s => { s with cache := cache.switch, failureCache := {} }
+  try x finally modify fun s => { s with cache, failureCache }
+
 mutual
   /-- Main `funProp` function. Returns proof of `e`. -/
   partial def funProp (e : Expr) : FunPropM (Option Result) := do
@@ -636,28 +667,25 @@ mutual
       match e with
       | .letE .. =>
         letTelescope e fun xs b => do
-          let some r ← funProp b
+          let some r ← withLocalCache (funProp b)
             | return none
           cacheResult e {proof := ← mkLambdaFVars (generalizeNondepLet := false) xs r.proof }
       | .forallE .. =>
         forallTelescope e fun xs b => do
-          let some r ← funProp b
+          let some r ← withLocalCache (funProp b)
             | return none
           cacheResult e {proof := ← mkLambdaFVars xs r.proof }
       | .mdata _ e' => funProp e'
       | _ =>
-        if let some r ← main e then
-          cacheResult e r
-        else
-          cacheFailure e
-          return none
+        if let some (decl, f) ← getFunProp? e then
+          if let some r ← main e decl f then return ← cacheResult e r
+          if let some r ← matchLocalHyp? e decl f then return ← cacheResult e r
+        cacheFailure e
+        return none
 
   /-- Main `funProp` function. Returns proof of `e`. -/
-  private partial def main (e : Expr) : FunPropM (Option Result) := do
-
-    let some (funPropDecl, f) ← getFunProp? e
-      | return none
-
+  private partial def main (e : Expr) (funPropDecl : FunPropDecl) (f : Expr) :
+      FunPropM (Option Result) := do
     increaseSteps
 
     -- if function starts with let bindings move them the top of `e` and try again

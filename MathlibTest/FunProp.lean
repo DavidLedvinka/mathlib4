@@ -43,6 +43,35 @@ example : Continuous fun ((x, _, _) : ℝ × ℝ × ℝ) ↦ x := by fun_prop
 example : Continuous fun ((_, y, _) : ℝ × ℝ × ℝ) ↦ y := by fun_prop
 example : Continuous fun ((_, _, z) : ℝ × ℝ × ℝ) ↦ z := by fun_prop
 
+section
+
+variable {X : Type*} [TopologicalSpace X]
+
+-- The second coordinate is continuous by `h i`, even without continuity of `f i` or `g`.
+example (f : ℕ → X → X) (g : X → X) (h : ∀ i, Continuous (fun x ↦ f i (g x))) (i : ℕ) :
+    Continuous (fun x ↦ (x, f i (g x))) := by
+  fun_prop
+
+-- The hypothesis already proves continuity of the function returning `fun y ↦ f y x`.
+example (f : X → X → X) (h : Continuous (fun x y ↦ f y x)) :
+    Continuous (fun x ↦ (x, fun y ↦ f y x)) := by
+  fun_prop
+
+-- The hypothesis only gives continuity under `P`. Applying it must not leave `P` unproved.
+example (P : Prop) (f : X → X → X) (h : P → Continuous (fun x y ↦ f y x)) :
+    P → Continuous (fun x y ↦ f y x) := by
+  fail_if_success have : Continuous (fun x y ↦ f y x) := by fun_prop
+  exact h
+
+-- The first premise of `hk` introduces a temporary continuity hypothesis.
+-- The second premise must use the original `h` once the temporary hypothesis goes out of scope.
+example (f g k : X → X) (h : Continuous (fun x ↦ f (g x)))
+    (hk : (Continuous (fun x ↦ f (g x)) → Continuous (fun x ↦ f (g x))) →
+      Continuous (fun x ↦ f (g x)) → Continuous k) : Continuous k := by
+  fun_prop
+
+end
+
 -- This theorem is meant to work together with `measurable_of_continuousOn_compl_singleton`
 -- Unification of `(hf : ContinuousOn f {a}ᶜ)` with this theorem determines the point `a` to be `0`
 @[fun_prop]
