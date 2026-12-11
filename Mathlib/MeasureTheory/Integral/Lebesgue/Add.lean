@@ -277,12 +277,11 @@ theorem exists_measurable_superset_setLIntegral_eq {f : α → ℝ≥0∞} (hf :
     ∃ t, s ⊆ t ∧ MeasurableSet t ∧ ∫⁻ a in t, f a ∂μ = ∫⁻ a in s, f a ∂μ := by
   classical
   obtain ⟨g, hg, hfg⟩ := hf
-  let ν (n : ℕ) : Measure α :=
-    ∑ c ∈ (eapprox g n).range, c • μ.restrict ((eapprox g n) ⁻¹' {c})
+  let ν (n : ℕ) : Measure α := ∑ c ∈ (eapprox g n).range, c • μ.restrict ((eapprox g n) ⁻¹' {c})
   obtain ⟨t, hst, ht, hν⟩ := exists_measurable_superset_forall_eq ν s
   refine ⟨t, hst, ht, ?_⟩
   simp_rw [lintegral_congr_ae hfg.restrict, lintegral_eq_iSup_eapprox_lintegral hg]
-  congr with n : 1
+  congr with n
   simpa [ν, SimpleFunc.lintegral_restrict, Measure.restrict_apply',
     SimpleFunc.measurableSet_fiber, inter_comm] using hν n
 
