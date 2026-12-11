@@ -34,6 +34,7 @@ TODO: Implement the latter.
 @[expose] public section
 
 open Filter Set MeasurableSpace
+open scoped MeasureTheory
 
 variable {α : Type*} (m : MeasurableSpace α) {s t : Set α}
 
@@ -52,7 +53,7 @@ def eventuallyMeasurableSpace (l : Filter α) [CountableInterFilter l] : Measura
 σ-algebra `m` and σ-filter `l` if it differs from a set in `m` by a set in
 the dual ideal of `l`. -/
 def EventuallyMeasurableSet (l : Filter α) [CountableInterFilter l] (s : Set α) : Prop :=
-  @MeasurableSet _ (eventuallyMeasurableSpace m l) s
+  MeasurableSet[eventuallyMeasurableSpace m l] s
 
 variable {l : Filter α} [CountableInterFilter l]
 variable {m}

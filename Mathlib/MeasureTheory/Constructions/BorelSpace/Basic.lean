@@ -188,10 +188,10 @@ instance Subtype.borelSpace {α : Type*} [TopologicalSpace α] [MeasurableSpace 
     [hα : BorelSpace α] (p : α → Prop) : BorelSpace (Subtype p) :=
   ⟨by borelize α; symm; apply borel_comap⟩
 
-instance Countable.instBorelSpace [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α]
+instance Countable.instBorelSpace [Countable α] [m : MeasurableSpace α] [MeasurableSingletonClass α]
     [TopologicalSpace α] [DiscreteTopology α] : BorelSpace α := by
-  have : ∀ s, @MeasurableSet α inferInstance s := fun s ↦ s.to_countable.measurableSet
-  have : ∀ s, @MeasurableSet α (borel α) s := fun s ↦ measurableSet_generateFrom (isOpen_discrete s)
+  have : ∀ s, MeasurableSet[m] s := fun s ↦ s.to_countable.measurableSet
+  have : ∀ s, MeasurableSet[borel α] s := fun s ↦ measurableSet_generateFrom (isOpen_discrete s)
   exact ⟨by aesop⟩
 
 instance Subtype.opensMeasurableSpace {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
