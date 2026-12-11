@@ -43,8 +43,8 @@ complete measure.
 
 ## Notation
 
-With `open scoped MeasureTheory`, `NullMeasurableSet[m] s μ` means that `s` is null measurable
-with respect to the measure `μ` on the σ-algebra `m`.
+* `NullMeasurableSet[m] s μ` – Notation for `NullMeasurableSet` with respect to a non-standard
+  σ-algebra.
 
 ## Implementation notes
 
