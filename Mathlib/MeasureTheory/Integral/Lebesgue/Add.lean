@@ -475,8 +475,8 @@ theorem setLIntegral_trim_ae {μ : Measure α} (hm : m ≤ m0) {f : α → ℝ�
 
 theorem setLIntegral_trim {μ : Measure α} (hm : m ≤ m0) {f : α → ℝ≥0∞}
     (hf : Measurable[m] f) {s : Set α} (hs : MeasurableSet[m] s) :
-    ∫⁻ x in s, f x ∂μ.trim hm = ∫⁻ x in s, f x ∂μ := by
-  rw [restrict_trim hm μ hs, lintegral_trim hm hf]
+    ∫⁻ x in s, f x ∂μ.trim hm = ∫⁻ x in s, f x ∂μ :=
+  setLIntegral_trim_ae _ hf.aemeasurable hs
 
 end Trim
 
