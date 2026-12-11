@@ -43,7 +43,7 @@ complete measure.
 
 ## Notation
 
-* `NullMeasurableSet[m] s μ` – Notation for `NullMeasurableSet` with respect to a non-standard
+* `NullMeasurableSet[m] s μ` : Notation for `NullMeasurableSet` with respect to a non-standard
   σ-algebra.
 
 ## Implementation notes
