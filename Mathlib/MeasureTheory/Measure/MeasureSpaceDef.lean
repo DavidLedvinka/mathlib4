@@ -35,8 +35,8 @@ Measures on `α` form a complete lattice, and are closed under scalar multiplica
 * `Measure[m] α` : Notation for `Measure` with respect to a non-standard σ-algebra in the domain.
 * `AEMeasurable[m] f μ` : A function is `m`-`AEMeasurable` with respect to a measure `μ` if it
   coincides almost everywhere with a `m`-measurable function.
-* `∀ᵐ` : `∀ᵐ a, P a` is notation for `Filter.Eventually P (MeasureTheory.ae MeasureSpace.volume)`.
-* `∃ᵐ` : `∃ᵐ a, P a` is notation for `Filter.Frequently P (MeasureTheory.ae MeasureSpace.volume)`.
+* `∀ᵐ x, P x` : the predicate `P` holds for a.e. all `x`.
+* `∃ᵐ x, P x` : the predicate `P` holds on a set of nonzero measure.
 
 ## Implementation notes
 
