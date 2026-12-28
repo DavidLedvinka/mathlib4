@@ -29,7 +29,7 @@ open scoped NNReal Pointwise ENNReal
 
 namespace MeasureTheory
 
-variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
+variable {G : Type*} [Group G] [TopologicalSpace G] [mG : MeasurableSpace G]
     [BorelSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
 
 /-- If `φ : G ≃ₜ* G` then `mulEquivHaarChar φ` is the positive real factor by which
@@ -43,6 +43,7 @@ noncomputable def mulEquivHaarChar (φ : G ≃ₜ* G) : ℝ≥0 :=
 lemma mulEquivHaarChar_pos (φ : G ≃ₜ* G) : 0 < mulEquivHaarChar φ :=
   haarScalarFactor_pos_of_isHaarMeasure _ _
 
+variable {mG} in
 @[to_additive]
 lemma mulEquivHaarChar_eq (μ : Measure G) [IsHaarMeasure μ]
     [Regular μ] (φ : G ≃ₜ* G) :
@@ -58,6 +59,7 @@ lemma mulEquivHaarChar_eq (μ : Measure G) [IsHaarMeasure μ]
   rw! [MeasureTheory.Measure.map_smul _ (by fun_prop)]
   exact haarScalarFactor_smul_smul _ _ (haarScalarFactor_pos_of_isHaarMeasure haar μ).ne'
 
+variable {mG} in
 @[to_additive addEquivAddHaarChar_smul_map]
 lemma mulEquivHaarChar_smul_map (μ : Measure G)
     [IsHaarMeasure μ] [Regular μ] (φ : G ≃ₜ* G) :
@@ -78,6 +80,7 @@ lemma mulEquivHaarChar_smul_eq_comap (μ : Measure G)
   · fun_prop
   · fun_prop
 
+variable {mG} in
 @[to_additive addEquivAddHaarChar_smul_integral_map]
 lemma mulEquivHaarChar_smul_integral_map (μ : Measure G)
     [IsHaarMeasure μ] [Regular μ] {f : G → ℝ} (φ : G ≃ₜ* G) :

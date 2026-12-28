@@ -42,7 +42,7 @@ open ENNReal Filter MeasureTheory NNReal Set TopologicalSpace
 
 open scoped Topology
 
-variable {α β E δ ε ε' : Type*} {m : MeasurableSpace α} {μ ν : Measure α} [MeasurableSpace δ]
+variable {α β E δ ε ε' : Type*} {m : MeasurableSpace α} {μ ν : Measure α} [mδ : MeasurableSpace δ]
 variable [NormedAddCommGroup β] [NormedAddCommGroup E]
   [TopologicalSpace ε] [ContinuousENorm ε] [TopologicalSpace ε'] [ContinuousENorm ε']
 
@@ -379,7 +379,7 @@ end
 
 section
 
-variable {α' : Type*} [MeasurableSpace α']
+variable {α' : Type*} {_ : MeasurableSpace α'}
 
 theorem integrable_map_measure {f : α → α'} {g : α' → ε}
     (hg : AEStronglyMeasurable g (Measure.map f μ)) (hf : AEMeasurable f μ) :
@@ -397,11 +397,13 @@ theorem Integrable.comp_measurable {f : α → α'} {g : α' → ε} (hg : Integ
 
 end
 
+variable {mδ} in
 theorem _root_.MeasurableEmbedding.integrable_map_iff {f : α → δ} (hf : MeasurableEmbedding f)
     {g : δ → ε} : Integrable g (Measure.map f μ) ↔ Integrable (g ∘ f) μ := by
   simp_rw [← memLp_one_iff_integrable]
   exact hf.memLp_map_measure_iff
 
+variable {mδ} in
 theorem integrable_map_equiv (f : α ≃ᵐ δ) (g : δ → ε) :
     Integrable g (Measure.map f μ) ↔ Integrable (g ∘ f) μ := by
   simp_rw [← memLp_one_iff_integrable]

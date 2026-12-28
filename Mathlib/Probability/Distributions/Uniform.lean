@@ -44,7 +44,7 @@ noncomputable section
 
 namespace MeasureTheory
 
-variable {E : Type*} [MeasurableSpace E] {μ : Measure E}
+variable {E : Type*} [mE : MeasurableSpace E] {μ : Measure E}
 
 namespace pdf
 
@@ -61,9 +61,11 @@ namespace IsUniform
 theorem aemeasurable {X : Ω → E} {s : Set E} (hu : IsUniform X s P μ) : AEMeasurable X P :=
   ProbabilityTheory.HasLaw.aemeasurable hu
 
+variable {mE} in
 theorem map_eq {X : Ω → E} {s : Set E} (hu : IsUniform X s P μ) :
     P.map X = ProbabilityTheory.cond μ s := HasLaw.map_eq hu
 
+variable {mE} in
 theorem absolutelyContinuous {X : Ω → E} {s : Set E} (hu : IsUniform X s P μ) : map X P ≪ μ := by
   rw [hu.map_eq]; exact ProbabilityTheory.cond_absolutelyContinuous
 

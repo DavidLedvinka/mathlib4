@@ -696,7 +696,7 @@ end NormalizeFiniteMeasure -- section
 
 section map
 
-variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+variable {Ω Ω' : Type*} [mΩ : MeasurableSpace Ω] [MeasurableSpace Ω']
 
 namespace ProbabilityMeasure
 
@@ -705,11 +705,13 @@ noncomputable def map (ν : ProbabilityMeasure Ω) (f : Ω → Ω') :
     ProbabilityMeasure Ω' :=
   ⟨(ν : Measure Ω).map f, inferInstance⟩
 
+variable {mΩ} in
 @[simp]
 lemma _root_.MeasureTheory.Measure.toProbabilityMeasure_map {ν : Measure Ω} [IsProbabilityMeasure ν]
     {f : Ω → Ω'} :
     (ν.map f).toProbabilityMeasure = ν.toProbabilityMeasure.map f := rfl
 
+variable {mΩ} in
 @[simp] lemma toMeasure_map (ν : ProbabilityMeasure Ω) {f : Ω → Ω'} :
     (ν.map f).toMeasure = ν.toMeasure.map f := rfl
 

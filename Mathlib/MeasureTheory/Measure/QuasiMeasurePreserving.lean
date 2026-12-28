@@ -356,7 +356,7 @@ open MeasureTheory
 
 namespace MeasurableEquiv
 
-variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α}
+variable {_ : MeasurableSpace α} {_ : MeasurableSpace β} {μ : Measure α}
 
 theorem quasiMeasurePreserving_symm (μ : Measure α) (e : α ≃ᵐ β) :
     QuasiMeasurePreserving e.symm (μ.map e) μ :=

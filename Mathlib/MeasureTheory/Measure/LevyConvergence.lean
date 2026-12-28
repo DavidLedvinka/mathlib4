@@ -35,7 +35,7 @@ open scoped Topology RealInnerProductSpace ENNReal
 
 namespace MeasureTheory
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [mE : MeasurableSpace E]
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma ProbabilityMeasure.tendsto_charPoly_of_tendsto_charFun [OpensMeasurableSpace E] {ι : Type*}
@@ -219,7 +219,7 @@ theorem ProbabilityMeasure.tendsto_iff_tendsto_charFun :
   simp_rw [charFun_eq_integral_innerProbChar]
   exact h (innerProbChar t)
 
-variable {Ω' : Type*} {Ω : ℕ → Type*} {m : ∀ n, MeasurableSpace (Ω n)}
+variable {mE} {Ω' : Type*} {Ω : ℕ → Type*} {m : ∀ n, MeasurableSpace (Ω n)}
   {P : (n : ℕ) → Measure (Ω n)} [∀ n, IsProbabilityMeasure (P n)]
   {m' : MeasurableSpace Ω'} {P' : Measure Ω'} [IsProbabilityMeasure P']
   {X : (n : ℕ) → Ω n → E} {X' : Ω' → E}

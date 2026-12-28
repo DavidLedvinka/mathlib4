@@ -543,7 +543,7 @@ lemma infinitePi_map_eval (i : ι) :
     (infinitePi μ).map (fun x ↦ x i) = μ i :=
   (measurePreserving_eval_infinitePi μ i).map_eq
 
-lemma infinitePi_map_pi {Y : ι → Type*} [∀ i, MeasurableSpace (Y i)] {f : (i : ι) → X i → Y i}
+lemma infinitePi_map_pi {Y : ι → Type*} {_ : ∀ i, MeasurableSpace (Y i)} {f : (i : ι) → X i → Y i}
     (hf : ∀ i, Measurable (f i)) :
     (infinitePi μ).map (fun x i ↦ f i (x i)) = infinitePi (fun i ↦ (μ i).map (f i)) := by
   refine eq_infinitePi _ fun s t ht ↦ ?_

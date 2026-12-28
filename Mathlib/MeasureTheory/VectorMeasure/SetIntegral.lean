@@ -343,7 +343,7 @@ theorem integral_indicator_const [CompleteSpace G]
     ∫ᵛ x, s.indicator (fun _ : X ↦ e) x ∂[B; μ] = B e (μ s) := by
   rw [integral_indicator s_meas, ← setIntegral_const]
 
-theorem setIntegral_map {β : Type*} [MeasurableSpace β]
+theorem setIntegral_map {β : Type*} {_ : MeasurableSpace β}
     {φ : X → β} (hφ : Measurable φ) {f : β → E} {s : Set β} (hs : MeasurableSet s)
     (hfm : AEStronglyMeasurable f ((μ.restrict (φ ⁻¹' s)).variation.map φ))
     (hfi' : μ.Integrable (f ∘ φ)) :

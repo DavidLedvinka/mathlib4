@@ -240,7 +240,7 @@ theorem exists_subset_lt_add (H : InnerRegularWRT μ p q) (h0 : p ∅) (hU : q U
   · rcases H hU _ (ENNReal.sub_lt_self hμU h₀ hε) with ⟨K, hKU, hKc, hrK⟩
     exact ⟨K, hKU, hKc, ENNReal.lt_add_of_sub_lt_right (Or.inl hμU) hrK⟩
 
-protected theorem map {α Y} [MeasurableSpace α] [MeasurableSpace Y]
+protected theorem map {α Y} {_ : MeasurableSpace α} {_ : MeasurableSpace Y}
     {μ : Measure α} {pa qa : Set α → Prop}
     (H : InnerRegularWRT μ pa qa) {f : α → Y} (hf : AEMeasurable f μ) {pb qb : Set Y → Prop}
     (hAB : ∀ U, qb U → qa (f ⁻¹' U)) (hAB' : ∀ K, pa K → pb (f '' K))
@@ -252,7 +252,8 @@ protected theorem map {α Y} [MeasurableSpace α] [MeasurableSpace Y]
   refine ⟨f '' K, image_subset_iff.2 hKU, hAB' _ hKc, ?_⟩
   exact hK.trans_le (le_map_apply_image hf _)
 
-theorem map' {α Y} [MeasurableSpace α] [MeasurableSpace Y] {μ : Measure α} {pa qa : Set α → Prop}
+theorem map' {α Y} {_ : MeasurableSpace α} {_ : MeasurableSpace Y} {μ : Measure α}
+    {pa qa : Set α → Prop}
     (H : InnerRegularWRT μ pa qa) (f : α ≃ᵐ Y) {pb qb : Set Y → Prop}
     (hAB : ∀ U, qb U → qa (f ⁻¹' U)) (hAB' : ∀ K, pa K → pb (f '' K)) :
     InnerRegularWRT (map f μ) pb qb := by
@@ -298,7 +299,7 @@ theorem mono {p' q' : Set α → Prop} (H : InnerRegularWRT μ p q)
 
 end InnerRegularWRT
 
-variable {X Y : Type*} [MeasurableSpace X] {μ : Measure X}
+variable {X Y : Type*} [mX : MeasurableSpace X] {μ : Measure X}
 
 section Classes
 
@@ -395,6 +396,7 @@ theorem _root_.MeasurableSet.exists_isOpen_sdiff_lt [OuterRegular μ] {A : Set X
 @[deprecated (since := "2026-06-03")]
 alias _root_.MeasurableSet.exists_isOpen_diff_lt := _root_.MeasurableSet.exists_isOpen_sdiff_lt
 
+variable {mX} in
 protected theorem map [OpensMeasurableSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
     [BorelSpace Y] (f : X ≃ₜ Y) (μ : Measure X) [OuterRegular μ] :
     (Measure.map f μ).OuterRegular := by
@@ -737,16 +739,19 @@ theorem _root_.MeasurableSet.exists_lt_isCompact [InnerRegular μ] ⦃A : Set X�
     ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K :=
   InnerRegular.innerRegular hA _ hr
 
+variable {mX} in
 protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
     [TopologicalSpace Y] [BorelSpace Y] [h : InnerRegular μ] {f : X → Y} (hf : Continuous f) :
     InnerRegular (Measure.map f μ) :=
   ⟨InnerRegularWRT.map h.innerRegular hf.aemeasurable (fun _s hs ↦ hf.measurable hs)
     (fun _K hK ↦ hK.image hf) (fun _s hs ↦ hs)⟩
 
+variable {mX} in
 protected theorem map [OpensMeasurableSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
     [BorelSpace Y] [InnerRegular μ] (f : X ≃ₜ Y) : (Measure.map f μ).InnerRegular :=
   InnerRegular.map_of_continuous f.continuous
 
+variable {mX} in
 protected theorem map_iff [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
     [BorelSpace Y] (f : X ≃ₜ Y) :
     InnerRegular (Measure.map f μ) ↔ InnerRegular μ := by
@@ -994,6 +999,7 @@ instance smul_nnreal [InnerRegularCompactLTTop μ] (c : ℝ≥0) :
 instance (priority := 80) [InnerRegularCompactLTTop μ] [SigmaFinite μ] : InnerRegular μ :=
   ⟨InnerRegularCompactLTTop.innerRegular.trans InnerRegularWRT.of_sigmaFinite⟩
 
+variable {mX} in
 protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
     [TopologicalSpace Y] [BorelSpace Y] [h : InnerRegularCompactLTTop μ] {f : X → Y}
     (hf : Continuous f) :
@@ -1126,6 +1132,7 @@ compact subset. See also `MeasurableSet.exists_isCompact_lt_add` and
 instance (priority := 100) [Regular μ] : InnerRegularCompactLTTop μ :=
   ⟨Regular.innerRegular.measurableSet_of_isOpen (fun _ _ hs hU ↦ hs.diff hU)⟩
 
+variable {mX} in
 protected theorem map [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
     [BorelSpace Y] [Regular μ] (f : X ≃ₜ Y) : (Measure.map f μ).Regular := by
   have := OuterRegular.map f μ
@@ -1135,6 +1142,7 @@ protected theorem map [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
         (fun U hU => hU.preimage f.continuous)
         (fun K hK => hK.image f.continuous)⟩
 
+variable {mX} in
 protected theorem map_iff [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
     [BorelSpace Y] (f : X ≃ₜ Y) :
     Regular (Measure.map f μ) ↔ Regular μ := by

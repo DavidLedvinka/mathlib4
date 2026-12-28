@@ -44,7 +44,7 @@ open scoped RealInnerProductSpace
 namespace ProbabilityTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
+  [mE : MeasurableSpace E] [BorelSpace E] {μ : Measure E}
 
 /-- Covariance of a measure on an inner product space, as a continuous bilinear form. -/
 noncomputable
@@ -108,6 +108,7 @@ lemma isPosSemidef_covarianceBilin :
   eq := covarianceBilin_comm
   nonneg := covarianceBilin_self_nonneg
 
+variable {mE} in
 lemma covarianceBilin_map {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F] [CompleteSpace F]
     [CompleteSpace E] [IsFiniteMeasure μ] (h : MemLp id 2 μ) (L : E →L[ℝ] F) (u v : F) :
@@ -119,6 +120,7 @@ lemma covarianceBilin_map {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 
     all_goals fun_prop
   · exact memLp_map_measure_iff (by fun_prop) (by fun_prop) |>.2 (L.comp_memLp' h)
 
+variable {mE} in
 lemma covarianceBilin_map_const_add [CompleteSpace E] [IsProbabilityMeasure μ] (c : E) :
     covarianceBilin (μ.map (fun x ↦ c + x)) = covarianceBilin μ := by
   by_cases h : MemLp id 2 μ

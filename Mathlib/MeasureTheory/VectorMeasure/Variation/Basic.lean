@@ -255,7 +255,7 @@ lemma variation_restrict_le : (μ.restrict s).variation ≤ μ.variation.restric
 instance [IsFiniteMeasure μ.variation] : IsFiniteMeasure (μ.restrict s).variation :=
   isFiniteMeasure_of_le _ variation_restrict_le
 
-variable {Y : Type*} [MeasurableSpace Y] {φ : X → Y}
+variable {Y : Type*} [mY : MeasurableSpace Y] {φ : X → Y}
 
 lemma variation_map_le : (μ.map φ).variation ≤ μ.variation.map φ := by
   by_cases hφ : Measurable φ; swap
@@ -266,6 +266,7 @@ lemma variation_map_le : (μ.map φ).variation ≤ μ.variation.map φ := by
 instance [IsFiniteMeasure μ.variation] : IsFiniteMeasure (μ.map φ).variation :=
   isFiniteMeasure_of_le _ variation_map_le
 
+variable {mY} in
 theorem _root_.MeasurableEmbedding.variation_map (hφ : MeasurableEmbedding φ) :
     (μ.map φ).variation = μ.variation.map φ := by
   apply le_antisymm variation_map_le ?_

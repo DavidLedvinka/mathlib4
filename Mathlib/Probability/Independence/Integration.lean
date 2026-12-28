@@ -146,7 +146,7 @@ theorem lintegral_prod_eq_prod_lintegral_of_indepFun {ι : Type*}
 
 section Integral
 
-variable {𝓧 𝓨 E F G : Type*} [MeasurableSpace 𝓧] [MeasurableSpace 𝓨]
+variable {𝓧 𝓨 E F G : Type*} [m𝓧 : MeasurableSpace 𝓧] [m𝓨 : MeasurableSpace 𝓨]
 
 /--
 If `X` and `Y` are two independent and integrable random variables, and `B` is a function of
@@ -241,6 +241,7 @@ theorem IndepFun.integrable_right_of_integrable_op
     h'XY hY hX h'X
   grw [mul_right_comm, hB]
 
+variable {m𝓧 m𝓨} in
 /-- If `X` and `Y` are independent random variables such that `f(X)` and `g(Y)` are integrable
 and `B` is a continuous bilinear map, then
 `∫ ω, B (f (X ω)) (g (Y ω)) ∂μ = B (∫ ω, f (X ω) ∂μ) (∫ ω, g (Y ω) ∂μ).` -/
@@ -268,6 +269,7 @@ theorem IndepFun.integral_bilin_comp_comp
   exact Continuous.comp_aestronglyMeasurable₂ (g := (B · ·)) (by fun_prop)
     hf.1.comp_fst hg.1.comp_snd
 
+variable {m𝓧 m𝓨} in
 /--
 If `X` and `Y` are random variables and `B` is a continuous bilinear map
 such that `∀ x y, c * ‖x‖ * ‖y‖ ≤ ‖B x y‖`, then
@@ -369,6 +371,7 @@ theorem IndepFun.integrable_mul
     {X Y : Ω → E} (hXY : X ⟂ᵢ[μ] Y) (hX : Integrable X μ) (hY : Integrable Y μ) :
     Integrable (X * Y) μ := hXY.integrable_smul hX hY
 
+variable {m𝓧 m𝓨} in
 lemma IndepFun.integral_fun_comp_smul_comp
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
     {X : Ω → 𝓧} {Y : Ω → 𝓨} {f : 𝓧 → 𝕜} {g : 𝓨 → E}
@@ -379,6 +382,7 @@ lemma IndepFun.integral_fun_comp_smul_comp
   · exact hXY.integral_bilin_comp_comp' hX hY hf hg (.lsmul ℝ 𝕜) 1 (by simp) (by simp [norm_smul])
   · simp [integral_of_not_completeSpace hE]
 
+variable {m𝓧 m𝓨} in
 lemma IndepFun.integral_fun_comp_mul_comp
     {X : Ω → 𝓧} {Y : Ω → 𝓨} {f : 𝓧 → 𝕜} {g : 𝓨 → 𝕜}
     (hXY : X ⟂ᵢ[μ] Y) (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ)
@@ -386,6 +390,7 @@ lemma IndepFun.integral_fun_comp_mul_comp
     ∫ ω, f (X ω) * g (Y ω) ∂μ = (∫ ω, f (X ω) ∂μ) * (∫ ω, g (Y ω) ∂μ) :=
   hXY.integral_fun_comp_smul_comp hX hY hf hg
 
+variable {m𝓧 m𝓨} in
 lemma IndepFun.integral_comp_smul_comp
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E]
     {X : Ω → 𝓧} {Y : Ω → 𝓨} {f : 𝓧 → 𝕜} {g : 𝓨 → E}
@@ -394,6 +399,7 @@ lemma IndepFun.integral_comp_smul_comp
     μ[(f ∘ X) • (g ∘ Y)] = μ[f ∘ X] • μ[g ∘ Y] :=
   hXY.integral_fun_comp_smul_comp hX hY hf hg
 
+variable {m𝓧 m𝓨} in
 lemma IndepFun.integral_comp_mul_comp
     {X : Ω → 𝓧} {Y : Ω → 𝓨} {f : 𝓧 → 𝕜} {g : 𝓨 → 𝕜}
     (hXY : X ⟂ᵢ[μ] Y) (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ)
@@ -490,6 +496,7 @@ section SetIntegral
 variable {Ω 𝓧 : Type*} {m mΩ : MeasurableSpace Ω} {P : Measure Ω} [m𝓧 : MeasurableSpace 𝓧]
   {X : Ω → 𝓧} {A : Set Ω}
 
+variable {m𝓧} in
 /-- If a random variable `X` is independent of a sigma-algebra `m` and `A` is a set in `m`
 then `∫ ω in A, f (X ω) ∂P = P.real A • ∫ ω, f (X ω) ∂P` for a measurable function `f : 𝓧 → E`. -/
 lemma Indep.setIntegral_eq_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -508,6 +515,7 @@ lemma Indep.setIntegral_eq_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     · exact hA1.indicator_indepFun 1 hA2
     · exact (aemeasurable_indicator_const_iff 1).2 (hm A hA2).nullMeasurableSet
 
+variable {m𝓧} in
 /-- If a random variable `X` is independent of a sigma-algebra `m` and `A` is a set in `m`
 then `∫ ω in A, f (X ω) ∂P = P.real A * ∫ ω, f (X ω) ∂P` for a measurable function `f : 𝓧 → ℝ`. -/
 lemma Indep.setIntegral_eq_mul (hm : m ≤ mΩ) {f : 𝓧 → ℝ} (hA1 : Indep m (m𝓧.comap X) P)

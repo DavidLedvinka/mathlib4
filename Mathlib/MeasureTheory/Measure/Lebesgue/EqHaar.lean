@@ -226,9 +226,10 @@ theorem map_linearMap_addHaar_pi_eq_smul_addHaar {ι : Type*} [Finite ι] {f : (
   rw [this, addHaarMeasure_eq_volume_pi, Measure.map_smul _ (by fun_prop),
     Real.map_linearMap_volume_pi_eq_smul_volume_pi hf, smul_comm]
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
-  [FiniteDimensional ℝ E] (μ : Measure E) [IsAddHaarMeasure μ]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [mE : MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [IsAddHaarMeasure μ]
 
+variable {mE} in
 theorem map_linearMap_addHaar_eq_smul_addHaar {f : E →ₗ[ℝ] E} (hf : LinearMap.det f ≠ 0) :
     Measure.map f μ = ENNReal.ofReal |(LinearMap.det f)⁻¹| • μ := by
   -- we reduce to the case of `E = ι → ℝ`, for which we have already proved the result using
@@ -333,6 +334,7 @@ theorem ContinuousLinearMap.quasiMeasurePreserving (f : E →L[ℝ] E) (hf : f.d
 ## Basic properties of Haar measures on real vector spaces
 -/
 
+variable {mE} in
 theorem map_addHaar_smul {r : ℝ} (hr : r ≠ 0) :
     Measure.map (r • ·) μ = ENNReal.ofReal (abs (r ^ finrank ℝ E)⁻¹) • μ := by
   let f : E →ₗ[ℝ] E := r • (1 : E →ₗ[ℝ] E)

@@ -33,7 +33,7 @@ public section
 open MeasureTheory.Measure Function Set
 open scoped ENNReal
 
-variable {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
+variable {α β γ : Type*} [mα : MeasurableSpace α] [mβ : MeasurableSpace β] [mγ : MeasurableSpace γ]
 
 namespace MeasureTheory
 
@@ -46,6 +46,7 @@ structure MeasurePreserving (f : α → β)
   protected measurable : Measurable f
   protected map_eq : map f μa = μb
 
+variable {mα mβ} in
 protected theorem _root_.Measurable.measurePreserving
     {f : α → β} (h : Measurable f) (μa : Measure α) : MeasurePreserving f μa (map f μa) :=
   ⟨h, rfl⟩
@@ -100,6 +101,7 @@ protected theorem comp {g : β → γ} {f : α → β} (hg : MeasurePreserving g
   ⟨hg.measurable.comp hf.measurable, by
     rw [← map_map hg.measurable hf.measurable, hf.map_eq, hg.map_eq]⟩
 
+variable {mα mβ mγ} in
 protected theorem map_of_comp {f : α → β} {g : β → γ} (hgf : MeasurePreserving (g ∘ f) μa μc)
     (hg : Measurable g) (hf : Measurable f) :
     MeasurePreserving g (μa.map f) μc :=
@@ -247,6 +249,7 @@ alias measurePreserving_subtype_coe := measurePreserving_subtypeVal
 
 namespace MeasurableEquiv
 
+variable {mα mβ} in
 theorem measurePreserving_symm (μ : Measure α) (e : α ≃ᵐ β) :
     MeasurePreserving e.symm (map e μ) μ :=
   (e.measurable.measurePreserving μ).symm _

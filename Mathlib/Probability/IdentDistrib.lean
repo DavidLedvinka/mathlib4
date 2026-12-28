@@ -55,8 +55,8 @@ open MeasureTheory Filter
 
 open scoped Topology MeasureTheory ENNReal NNReal
 
-variable {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
-  [MeasurableSpace δ]
+variable {α β γ δ : Type*} [mα : MeasurableSpace α] [mβ : MeasurableSpace β]
+  [mγ : MeasurableSpace γ] [mδ : MeasurableSpace δ]
 
 namespace ProbabilityTheory
 
@@ -92,6 +92,7 @@ protected theorem trans {ρ : Measure δ} {h : δ → γ} (h₁ : IdentDistrib f
     aemeasurable_snd := h₂.aemeasurable_snd
     map_eq := h₁.map_eq.trans h₂.map_eq }
 
+variable {mα mβ mγ mδ} in
 protected theorem comp_of_aemeasurable {u : γ → δ} (h : IdentDistrib f g μ ν)
     (hu : AEMeasurable u (Measure.map f μ)) : IdentDistrib (u ∘ f) (u ∘ g) μ ν :=
   { aemeasurable_fst := hu.comp_aemeasurable h.aemeasurable_fst

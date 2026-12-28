@@ -297,7 +297,7 @@ namespace MeasurableEquiv
 
 open Equiv MeasureTheory MeasureTheory.Measure
 
-variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
+variable {_ : MeasurableSpace α} {_ : MeasurableSpace β} {μ : Measure α} {ν : Measure β}
 
 /-- If we map a measure along a measurable equivalence, we can compute the measure on all sets
   (not just the measurable ones). -/

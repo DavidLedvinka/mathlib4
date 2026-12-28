@@ -30,14 +30,15 @@ open scoped ENNReal
 
 variable {𝕜 E F : Type*}
   [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
-  [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [NormedSpace 𝕜 E]
-  [NormedAddCommGroup F] [MeasurableSpace F] [BorelSpace F] [NormedSpace 𝕜 F] {L : E →ₗ[𝕜] F}
+  [NormedAddCommGroup E] [mE : MeasurableSpace E] [BorelSpace E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup F] [mF : MeasurableSpace F] [BorelSpace F] [NormedSpace 𝕜 F] {L : E →ₗ[𝕜] F}
   {μ : Measure E} {ν : Measure F}
   [IsAddHaarMeasure μ] [IsAddHaarMeasure ν]
 
 variable [LocallyCompactSpace E]
 variable (L μ ν)
 
+variable {mE mF} in
 /-- The image of an additive Haar measure under a surjective linear map is proportional to a given
 additive Haar measure. The proportionality factor will be infinite if the linear map has a
 nontrivial kernel. -/
@@ -103,6 +104,7 @@ theorem LinearMap.exists_map_addHaar_eq_smul_addHaar' (h : Function.Surjective L
   simp only [I, h₀, Measure.map_smul, J, smul_smul, h₁, P_cont.aemeasurable, L'_cont.aemeasurable]
   rw [mul_assoc, mul_comm _ c₁, ← mul_assoc]
 
+variable {mE mF} in
 /-- The image of an additive Haar measure under a surjective linear map is proportional to a given
 additive Haar measure, with a positive (but maybe infinite) factor. -/
 theorem LinearMap.exists_map_addHaar_eq_smul_addHaar (h : Function.Surjective L) :

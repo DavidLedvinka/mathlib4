@@ -36,7 +36,7 @@ open scoped ENNReal
 
 namespace ProbabilityTheory
 
-variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {x y : X} {p : I}
+variable {X Y : Type*} [mX : MeasurableSpace X] [mY : MeasurableSpace Y] {x y : X} {p : I}
 
 /-- The *Bernoulli distribution* over an arbitrary measurable space `X`.
 Given `x y : X` and `p : I` (`I` is the `unitInterval`),
@@ -177,6 +177,7 @@ theorem map_bernoulliMeasure [MeasurableSingletonClass X]
   rw [AEMeasurable.map_add₀ (by fun_prop) (by fun_prop)]
   simp [hf]
 
+variable {mX mY} in
 theorem map_bernoulliMeasure' (x y : X) {f : X → Y} (hf : Measurable f) (p : I) :
     Ber(x, y, p).map f = bernoulliMeasure (f x) (f y) p := by
   simp [bernoulliMeasure_def, Measure.map_add _ _ hf, hf.aemeasurable, map_dirac' hf]

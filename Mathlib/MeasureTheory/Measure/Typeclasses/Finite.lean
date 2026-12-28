@@ -132,12 +132,14 @@ theorem Measure.isFiniteMeasure_map {m : MeasurableSpace α} (μ : Measure α) [
     rw [map_of_not_aemeasurable_of_ne_zero hf hμ]
     exact isFiniteMeasure_dirac
 
+variable {mβ} in
 theorem Measure.isFiniteMeasure_of_map {μ : Measure α} {f : α → β}
     (hf : AEMeasurable f μ) [IsFiniteMeasure (μ.map f)] : IsFiniteMeasure μ where
   measure_univ_lt_top := by
     rw [← Set.preimage_univ (f := f), ← map_apply_of_aemeasurable hf .univ]
     exact IsFiniteMeasure.measure_univ_lt_top
 
+variable {mβ} in
 theorem Measure.isFiniteMeasure_map_iff {μ : Measure α} {f : α → β}
     (hf : AEMeasurable f μ) : IsFiniteMeasure (μ.map f) ↔ IsFiniteMeasure μ :=
   ⟨fun _ ↦ isFiniteMeasure_of_map hf, fun _ ↦ isFiniteMeasure_map μ f⟩

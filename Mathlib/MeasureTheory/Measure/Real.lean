@@ -76,12 +76,12 @@ theorem nonempty_of_measureReal_ne_zero (h : μ.real s ≠ 0) : s.Nonempty :=
     (c • μ).real s = c * μ.real s := by
   simp [measureReal_def]
 
-theorem map_measureReal_apply_of_aemeasurable [MeasurableSpace β] {f : α → β}
+theorem map_measureReal_apply_of_aemeasurable {_ : MeasurableSpace β} {f : α → β}
     (hf : AEMeasurable f μ) {s : Set β} (hs : MeasurableSet s) :
     (μ.map f).real s = μ.real (f ⁻¹' s) := by
   simp_rw [measureReal_def, map_apply_of_aemeasurable hf hs]
 
-theorem map_measureReal_apply [MeasurableSpace β] {f : α → β} (hf : Measurable f)
+theorem map_measureReal_apply {_ : MeasurableSpace β} {f : α → β} (hf : Measurable f)
     {s : Set β} (hs : MeasurableSet s) : (μ.map f).real s = μ.real (f ⁻¹' s) :=
   map_measureReal_apply_of_aemeasurable hf.aemeasurable hs
 

@@ -134,7 +134,7 @@ lemma frestrictLe_iterateInduction {a : ℕ} (x : Π i : Iic a, X i)
 
 end iterateInduction
 
-variable [∀ n, MeasurableSpace (X n)]
+variable [mX : ∀ n, MeasurableSpace (X n)]
 
 section ProjectiveFamily
 
@@ -144,6 +144,7 @@ namespace MeasureTheory
 
 variable {μ : (n : ℕ) → Measure (Π i : Iic n, X i)}
 
+variable {mX} in
 /-- To check that a measure `ν` is the projective limit of a projective family of measures indexed
 by `Finset ℕ`, it is enough to check on intervals of the form `Iic n`, where `n` is larger than
 a given integer. -/
@@ -155,6 +156,7 @@ theorem isProjectiveLimit_nat_iff' {μ : (I : Finset ℕ) → Measure (Π i : I,
   rw [← restrict₂_comp_restrict this, ← Measure.map_map, ← frestrictLe, h (le_max_right _ _), ← hμ]
   all_goals fun_prop
 
+variable {mX} in
 /-- To check that a measure `ν` is the projective limit of a projective family of measures indexed
 by `Finset ℕ`, it is enough to check on intervals of the form `Iic n`. -/
 theorem isProjectiveLimit_nat_iff {μ : (I : Finset ℕ) → Measure (Π i : I, X i)}
@@ -191,6 +193,7 @@ theorem inducedFamily_Iic (n : ℕ) : inducedFamily μ (Iic n) = μ n := by
   congr with x i
   rw [restrict₂, cast_pi (by rw [sup_Iic n])]
 
+variable {mX} in
 /-- Given a family of measures `μ : (n : ℕ) → Measure (Π i : Iic n, X i)`, the induced family
 will be projective only if `μ` is projective, in the sense that if `a ≤ b`, then projecting
 `μ b` gives `μ a`. -/
@@ -534,6 +537,7 @@ lemma traj_map_frestrictLe (a b : ℕ) : (traj κ a).map (frestrictLe b) = parti
   rw [map_apply, traj_apply, frestrictLe, isProjectiveLimit_trajFun, inducedFamily_Iic]
   fun_prop
 
+variable {mX} in
 lemma traj_map_frestrictLe_apply (a b : ℕ) (x : Π i : Iic a, X i) :
     (traj κ a x).map (frestrictLe b) = partialTraj κ a b x := by
   rw [← map_apply _ (measurable_frestrictLe b), traj_map_frestrictLe]
@@ -596,6 +600,7 @@ theorem traj_eq_prod (a : ℕ) :
     all_goals fun_prop
   all_goals fun_prop
 
+variable {mX} in
 theorem traj_map_updateFinset {n : ℕ} (x : Π i : Iic n, X i) :
     (traj κ n x).map (updateFinset · (Iic n) x) = traj κ n x := by
   nth_rw 2 [traj_eq_prod]
@@ -654,6 +659,7 @@ theorem integral_traj {a : ℕ} (x₀ : Π i : Iic a, X i) {f : (Π n, X n) → 
   · convert mf
     rw [traj_map_updateFinset]
 
+variable {mX} in
 lemma partialTraj_compProd_traj {a b : ℕ} (hab : a ≤ b) (u : Π i : Iic a, X i) :
     (partialTraj κ a b u) ⊗ₘ (traj κ b) = (traj κ a u).map (fun x ↦ (frestrictLe b x, x)) := by
   ext s ms
@@ -668,6 +674,7 @@ lemma partialTraj_compProd_traj {a b : ℕ} (hab : a ≤ b) (u : Π i : Iic a, X
   any_goals exact ms.preimage (by fun_prop)
   fun_prop
 
+variable {mX} in
 lemma partialTraj_compProd_eq_map_traj {a b : ℕ} (hab : a ≤ b) {x₀ : Π n : Iic a, X n} :
     (partialTraj κ a b x₀) ⊗ₘ (κ b) = (traj κ a x₀).map (fun x ↦ (frestrictLe b x, x (b + 1))) := by
   have hf : (fun x : Π n, X n ↦ (frestrictLe b x, x (b + 1))) =
@@ -772,6 +779,7 @@ instance : IsProbabilityMeasure (trajMeasure μ₀ κ) := by
   rw [trajMeasure]
   infer_instance
 
+variable {mX} in
 lemma map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure {a : ℕ} :
     (trajMeasure μ₀ κ).map (frestrictLe a) ⊗ₘ κ a =
       (trajMeasure μ₀ κ).map (fun x ↦ (frestrictLe a x, x (a + 1))) := by
@@ -781,6 +789,7 @@ lemma map_frestrictLe_trajMeasure_compProd_eq_map_trajMeasure {a : ℕ} :
   rw [comp_apply, ← Measure.compProd_eq_comp_prod, map_apply _ (by fun_prop),
     partialTraj_compProd_eq_map_traj zero_le]
 
+variable {mX} in
 /-- A regular conditional probability distribution of the point at time `a + 1` given the
 trajectory up to time `a` corresponds to the kernel `κ a`. -/
 lemma condDistrib_trajMeasure {a : ℕ} [StandardBorelSpace (X (a + 1))] [Nonempty (X (a + 1))] :

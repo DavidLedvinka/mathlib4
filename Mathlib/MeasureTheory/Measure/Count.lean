@@ -22,7 +22,7 @@ and prove basic properties of this measure.
 open Set
 open scoped ENNReal Finset
 
-variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {s : Set α}
+variable {α β : Type*} [mα : MeasurableSpace α] [mβ : MeasurableSpace β] {s : Set α}
 
 noncomputable section
 
@@ -181,6 +181,7 @@ lemma _root_.Subsingleton.count_eq_dirac [Subsingleton α] (i : α) :
 lemma _root_.Unique.count_eq_dirac [Unique α] : count = dirac (default : α) :=
   Subsingleton.count_eq_dirac _
 
+variable {mα mβ} in
 lemma _root_.Function.Injective.map_count_le {f : α → β}
     (hf : f.Injective) (h2f : Measurable f) : count.map f ≤ count := by
   refine le_intro fun s hs _ ↦ ?_

@@ -509,7 +509,7 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 E] [NormedSpace ℝ E] [NormedSpace 𝕜 F] [NormedSpace ℝ F] [CompleteSpace E]
-    [CompleteSpace F] [MeasurableSpace E] {μ : Measure E}
+    [CompleteSpace F] [mE : MeasurableSpace E] {μ : Measure E}
 
 lemma integral_comp_id_comm' (h : Integrable id μ) (L : E →L[𝕜] F) :
     μ[L] = L μ[id] := by
@@ -522,6 +522,7 @@ lemma integral_comp_id_comm (h : Integrable id μ) (L : E →L[𝕜] F) :
 
 variable [OpensMeasurableSpace E] [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
 
+variable {mE} in
 lemma integral_id_map (h : Integrable id μ) (L : E →L[𝕜] F) :
     ∫ x, x ∂(μ.map L) = L (∫ x, x ∂μ) := by
   rw [integral_map (by fun_prop) (by fun_prop)]
@@ -533,7 +534,7 @@ namespace ContinuousLinearEquiv
 
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 E] [NormedSpace ℝ E] [NormedSpace 𝕜 F] [NormedSpace ℝ F] [CompleteSpace E]
-    [CompleteSpace F] [MeasurableSpace E] {μ : Measure E}
+    [CompleteSpace F] [mE : MeasurableSpace E] {μ : Measure E}
 
 lemma integral_comp_id_comm' (L : E ≃L[𝕜] F) :
     μ[L] = L μ[id] := by
@@ -547,6 +548,7 @@ lemma integral_comp_id_comm (L : E ≃L[𝕜] F) :
 
 variable [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
 
+variable {mE} in
 lemma integral_id_map (L : E ≃L[𝕜] F) :
     ∫ x, x ∂(μ.map L) = L (∫ x, x ∂μ) := by
   rw [show ⇑L = ⇑L.toHomeomorph.toMeasurableEquiv from rfl, integral_map_equiv]

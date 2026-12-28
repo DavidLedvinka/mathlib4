@@ -24,7 +24,7 @@ namespace MeasureTheory
 open Set Filter Function Measure MeasurableSpace NNReal ENNReal
 open scoped Topology
 
-variable {α β ι : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] {μ ν : Measure α}
+variable {α β ι : Type*} {m0 : MeasurableSpace α} [mβ : MeasurableSpace β] {μ ν : Measure α}
   {s t : Set α} {a : α}
 
 section SFinite
@@ -679,6 +679,7 @@ instance [SigmaFinite (μ.restrict s)] : SigmaFinite (μ.restrict (s ∩ t)) :=
 instance [SigmaFinite (μ.restrict t)] : SigmaFinite (μ.restrict (s ∩ t)) :=
   sigmaFinite_of_le (μ.restrict t) (restrict_mono_ae (ae_of_all _ Set.inter_subset_right))
 
+variable {mβ} in
 theorem SigmaFinite.of_map (μ : Measure α) {f : α → β} (hf : AEMeasurable f μ)
     (h : SigmaFinite (μ.map f)) : SigmaFinite μ :=
   ⟨⟨⟨fun n => f ⁻¹' spanningSets (μ.map f) n, fun _ => trivial, fun n => by
@@ -702,6 +703,7 @@ protected theorem SigmaFinite.comap (μ : Measure α) [SigmaFinite μ] {f : β �
 instance {p : α → Prop} [SigmaFinite μ] : SigmaFinite (μ.comap ((↑) : Subtype p → α)) :=
   .comap μ measurable_subtypeVal.nullMeasurable
 
+variable {mβ} in
 lemma _root_.MeasurableEmbedding.sigmaFinite_map {f : α → β} (hf : MeasurableEmbedding f)
     [SigmaFinite μ] :
     SigmaFinite (μ.map f) := by
@@ -713,6 +715,7 @@ lemma _root_.MeasurableEmbedding.sigmaFinite_map {f : α → β} (hf : Measurabl
   · rw [← Set.iUnion_union, ← Set.image_iUnion, iUnion_spanningSets,
       Set.image_univ, Set.union_compl_self]
 
+variable {mβ} in
 theorem _root_.MeasurableEquiv.sigmaFinite_map (f : α ≃ᵐ β) [SigmaFinite μ] :
     SigmaFinite (μ.map f) := f.measurableEmbedding.sigmaFinite_map
 

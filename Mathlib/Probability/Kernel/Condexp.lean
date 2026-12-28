@@ -86,6 +86,7 @@ instance : IsMarkovKernel (condExpKernel μ m) := by
   · exact ⟨fun a ↦ (IsEmpty.false a).elim⟩
   · simpa [condExpKernel, h] using by infer_instance
 
+variable {mΩ} in
 lemma compProd_trim_condExpKernel (hm : m ≤ mΩ) :
     (μ.trim hm) ⊗ₘ condExpKernel μ m
       = @Measure.map Ω (Ω × Ω) mΩ (m.prod mΩ) Function.diag μ := by

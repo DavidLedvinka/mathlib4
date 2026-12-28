@@ -36,7 +36,7 @@ open scoped NNReal ENNReal Pointwise Topology
 
 open Inv Set Function MeasureTheory.Measure Filter
 
-variable {G H : Type*} [MeasurableSpace G] [MeasurableSpace H]
+variable {G H : Type*} [mG : MeasurableSpace G] [MeasurableSpace H]
 
 namespace MeasureTheory
 
@@ -44,11 +44,13 @@ section Mul
 
 variable [Mul G] {μ : Measure G}
 
+variable {mG} in
 @[to_additive]
 theorem map_mul_left_eq_self (μ : Measure G) [IsMulLeftInvariant μ] (g : G) :
     map (g * ·) μ = μ :=
   IsMulLeftInvariant.map_mul_left_eq_self g
 
+variable {mG} in
 @[to_additive]
 theorem map_mul_right_eq_self (μ : Measure G) [IsMulRightInvariant μ] (g : G) : map (· * g) μ = μ :=
   IsMulRightInvariant.map_mul_right_eq_self g
@@ -151,8 +153,9 @@ instance Measure.prod.instIsMulRightInvariant [IsMulRightInvariant μ] {H : Type
   rw [← map_prod_map _ _ (measurable_mul_const g) (measurable_mul_const h),
     map_mul_right_eq_self μ g, map_mul_right_eq_self ν h]
 
+variable {mG} in
 @[to_additive]
-theorem isMulLeftInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [MeasurableMul H]
+theorem isMulLeftInvariant_map {H : Type*} {_ : MeasurableSpace H} [Mul H] [MeasurableMul H]
     [IsMulLeftInvariant μ] (f : G →ₙ* H) (hf : Measurable f) (h_surj : Surjective f) :
     IsMulLeftInvariant (Measure.map f μ) := by
   refine ⟨fun h => ?_⟩
@@ -164,8 +167,9 @@ theorem isMulLeftInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [Measurab
   ext y
   simp only [comp_apply, map_mul]
 
+variable {mG} in
 @[to_additive]
-theorem isMulRightInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [MeasurableMul H]
+theorem isMulRightInvariant_map {H : Type*} {_ : MeasurableSpace H} [Mul H] [MeasurableMul H]
     [IsMulRightInvariant μ] (f : G →ₙ* H) (hf : Measurable f) (h_surj : Surjective f) :
     IsMulRightInvariant (Measure.map f μ) := by
   refine ⟨fun h => ?_⟩
@@ -185,6 +189,7 @@ section Semigroup
 
 variable [Semigroup G] [MeasurableMul G] {μ : Measure G}
 
+variable {mG} in
 /-- The image of a left invariant measure under a left action is left invariant, assuming that
 the action preserves multiplication. -/
 @[to_additive /-- The image of a left invariant measure under a left additive action is left
@@ -196,6 +201,7 @@ theorem isMulLeftInvariant_map_smul
   (forall_measure_preimage_mul_iff _).1 fun x _ hs =>
     (smulInvariantMeasure_map_smul μ a).measure_preimage_smul x hs
 
+variable {mG} in
 /-- The image of a right invariant measure under a left action is right invariant, assuming that
 the action preserves multiplication. -/
 @[to_additive /-- The image of a right invariant measure under a left additive action is right
@@ -227,6 +233,7 @@ section DivInvMonoid
 
 variable [DivInvMonoid G]
 
+variable {mG} in
 @[to_additive]
 theorem map_div_right_eq_self (μ : Measure G) [IsMulRightInvariant μ] (g : G) :
     map (· / g) μ = μ := by simp_rw [div_eq_mul_inv, map_mul_right_eq_self μ g⁻¹]
@@ -333,6 +340,7 @@ section Inv
 
 variable [Inv G]
 
+variable {mG} in
 @[to_additive]
 theorem inv_def (μ : Measure G) : μ.inv = Measure.map inv μ := rfl
 
@@ -340,6 +348,7 @@ theorem inv_def (μ : Measure G) : μ.inv = Measure.map inv μ := rfl
 theorem inv_eq_self (μ : Measure G) [IsInvInvariant μ] : μ.inv = μ :=
   IsInvInvariant.inv_eq_self
 
+variable {mG} in
 @[to_additive (attr := simp)]
 theorem map_inv_eq_self (μ : Measure G) [IsInvInvariant μ] : map Inv.inv μ = μ :=
   IsInvInvariant.inv_eq_self
@@ -409,6 +418,7 @@ theorem measurePreserving_div_left (μ : Measure G) [IsInvInvariant μ] [IsMulLe
   simp_rw [div_eq_mul_inv]
   exact (measurePreserving_mul_left μ g).comp (measurePreserving_inv μ)
 
+variable {mG} in
 @[to_additive]
 theorem map_div_left_eq_self (μ : Measure G) [IsInvInvariant μ] [IsMulLeftInvariant μ] (g : G) :
     map (fun t => g / t) μ = μ :=
@@ -419,6 +429,7 @@ theorem measurePreserving_mul_right_inv (μ : Measure G) [IsInvInvariant μ] [Is
     (g : G) : MeasurePreserving (fun t => (g * t)⁻¹) μ μ :=
   (measurePreserving_inv μ).comp <| measurePreserving_mul_left μ g
 
+variable {mG} in
 @[to_additive]
 theorem map_mul_right_inv_eq_self (μ : Measure G) [IsInvInvariant μ] [IsMulLeftInvariant μ]
     (g : G) : map (fun t => (g * t)⁻¹) μ = μ :=
@@ -834,6 +845,7 @@ theorem isHaarMeasure_of_isCompact_nonempty_interior [IsTopologicalGroup G] [Bor
       measure_lt_top_of_isCompact_of_isMulLeftInvariant' h'K h' hL
     toIsOpenPosMeasure := isOpenPosMeasure_of_mulLeftInvariant_of_compact K hK h }
 
+variable {mG} in
 /-- The image of a Haar measure under a continuous surjective proper group homomorphism is again
 a Haar measure. See also `MulEquiv.isHaarMeasure_map` and `ContinuousMulEquiv.isHaarMeasure_map`. -/
 @[to_additive
@@ -862,6 +874,7 @@ protected theorem IsHaarMeasure.comap [BorelSpace G] [MeasurableMul G]
     hf.measurableEmbedding).lt_top_of_isCompact
   open_pos := (IsOpenPosMeasure.comap μ hf).open_pos
 
+variable {mG} in
 /-- The image of a finite Haar measure under a continuous surjective group homomorphism is again
 a Haar measure. See also `isHaarMeasure_map`. -/
 @[to_additive
@@ -897,6 +910,7 @@ instance isHaarMeasure_map_mul_right [BorelSpace G] [IsTopologicalGroup G] (g : 
     IsHaarMeasure (Measure.map (· * g) μ) :=
   isHaarMeasure_map_smul μ (MulOpposite.op g)
 
+variable {mG} in
 /-- A convenience wrapper for `MeasureTheory.Measure.isHaarMeasure_map`. -/
 @[to_additive /-- A convenience wrapper for `MeasureTheory.Measure.isAddHaarMeasure_map`. -/]
 nonrec theorem _root_.MulEquiv.isHaarMeasure_map [BorelSpace G] [ContinuousMul G] {H : Type*}

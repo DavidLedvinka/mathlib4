@@ -20,8 +20,8 @@ public section
 
 open MeasureTheory MeasureTheory.Measure Filter Set Function ENNReal
 
-variable {ι α β γ δ R : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] [MeasurableSpace γ]
-  [MeasurableSpace δ] {f g : α → β} {μ ν : Measure α}
+variable {ι α β γ δ R : Type*} {m0 : MeasurableSpace α} [mβ : MeasurableSpace β]
+  [mγ : MeasurableSpace γ] [mδ : MeasurableSpace δ] {f g : α → β} {μ ν : Measure α}
 
 section
 
@@ -121,6 +121,7 @@ theorem add_measure {f : α → β} (hμ : AEMeasurable f μ) (hν : AEMeasurabl
     AEMeasurable f (μ + ν) :=
   aemeasurable_add_measure_iff.2 ⟨hμ, hν⟩
 
+variable {mβ} in
 protected theorem map_add₀ {μ ν : Measure α} {f : α → β}
     (hμ : AEMeasurable f μ) (hν : AEMeasurable f ν) :
     (μ + ν).map f = μ.map f + ν.map f := by
@@ -148,19 +149,23 @@ theorem smul_measure [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
     (h : AEMeasurable f μ) (c : R) : AEMeasurable f (c • μ) :=
   ⟨h.mk f, h.measurable_mk, ae_smul_measure h.ae_eq_mk c⟩
 
+variable {mβ mδ} in
 theorem comp_aemeasurable {f : α → δ} {g : δ → β} (hg : AEMeasurable g (μ.map f))
     (hf : AEMeasurable f μ) : AEMeasurable (g ∘ f) μ :=
   ⟨hg.mk g ∘ hf.mk f, hg.measurable_mk.comp hf.measurable_mk,
     (ae_eq_comp hf hg.ae_eq_mk).trans (hf.ae_eq_mk.fun_comp (mk g hg))⟩
 
+variable {mβ mδ} in
 @[fun_prop]
 theorem comp_aemeasurable' {f : α → δ} {g : δ → β} (hg : AEMeasurable g (μ.map f))
     (hf : AEMeasurable f μ) : AEMeasurable (fun x ↦ g (f x)) μ := comp_aemeasurable hg hf
 
+variable {mβ mδ} in
 theorem comp_measurable {f : α → δ} {g : δ → β} (hg : AEMeasurable g (μ.map f))
     (hf : Measurable f) : AEMeasurable (g ∘ f) μ :=
   hg.comp_aemeasurable hf.aemeasurable
 
+variable {mβ mγ} in
 theorem map_map_of_aemeasurable {g : β → γ} {f : α → β} (hg : AEMeasurable g (Measure.map f μ))
     (hf : AEMeasurable f μ) : (μ.map f).map g = μ.map (g ∘ f) := by
   ext1 s hs
@@ -246,6 +251,7 @@ theorem aemeasurable_uIoc_iff [LinearOrder α] {f : α → β} {a b : α} :
 theorem aemeasurable_iff_measurable [μ.IsComplete] : AEMeasurable f μ ↔ Measurable f :=
   ⟨fun h => h.nullMeasurable.measurable_of_complete, fun h => h.aemeasurable⟩
 
+variable {mβ} in
 theorem MeasurableEmbedding.aemeasurable_map_iff {g : β → γ} (hf : MeasurableEmbedding f) :
     AEMeasurable g (μ.map f) ↔ AEMeasurable (g ∘ f) μ := by
   refine ⟨fun H => H.comp_measurable hf.measurable, ?_⟩
@@ -282,6 +288,7 @@ theorem aemeasurable_restrict_of_measurable_subtype {s : Set α} (hs : Measurabl
     (hf : Measurable fun x : s => f x) : AEMeasurable f (μ.restrict s) :=
   (aemeasurable_restrict_iff_comap_subtype hs).2 hf.aemeasurable
 
+variable {mβ} in
 theorem aemeasurable_map_equiv_iff (e : α ≃ᵐ β) {f : β → γ} :
     AEMeasurable f (μ.map e) ↔ AEMeasurable (f ∘ e) μ :=
   e.measurableEmbedding.aemeasurable_map_iff
@@ -353,6 +360,7 @@ theorem AEMeasurable.indicator₀ (hfm : AEMeasurable f μ) {s} (hs : NullMeasur
 
 end Zero
 
+variable {mδ} in
 theorem MeasureTheory.Measure.restrict_map_of_aemeasurable {f : α → δ} (hf : AEMeasurable f μ)
     {s : Set δ} (hs : MeasurableSet s) : (μ.map f).restrict s = (μ.restrict <| f ⁻¹' s).map f :=
   calc
@@ -368,6 +376,7 @@ theorem MeasureTheory.Measure.restrict_map_of_aemeasurable {f : α → δ} (hf :
       simp only [ht, Measure.restrict_apply]
       exact measure_congr <| .inter .rfl (hf.ae_eq_mk.symm.preimage s)
 
+variable {mδ} in
 theorem MeasureTheory.Measure.map_mono_of_aemeasurable {f : α → δ} (h : μ ≤ ν)
     (hf : AEMeasurable f ν) : μ.map f ≤ ν.map f :=
   le_iff.2 fun s hs ↦ by simpa [hf, hs, hf.mono_measure h] using h (f ⁻¹' s)
@@ -572,6 +581,7 @@ end Set
 namespace MeasureTheory
 namespace Measure
 
+variable {mβ} in
 lemma map_sum {ι : Type*} {m : ι → Measure α} {f : α → β} (hf : AEMeasurable f (Measure.sum m)) :
     Measure.map f (Measure.sum m) = Measure.sum (fun i ↦ Measure.map f (m i)) := by
   ext s hs
