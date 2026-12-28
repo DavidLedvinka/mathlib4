@@ -64,14 +64,12 @@ protected theorem AEDisjoint.of_le (h : AEDisjoint μ s t) (h' : ν ≤ μ) :
   bot_unique <| (h' (s ∩ t)).trans_eq h
 
 theorem NullMeasurableSet.mono (h : NullMeasurableSet s μ) (h' : ν ≤ μ) :
-    NullMeasurableSet s ν := by
-  obtain ⟨t, ht, hst⟩ := h
-  exact ⟨t, ht, hst.filter_mono (ae_mono h')⟩
+    NullMeasurableSet s ν :=
+  eventuallyMeasurableSpace_anti (ae_mono h') _ h
 
 lemma NullMeasurableSet.smul_measure (h : NullMeasurableSet s μ) (c : ℝ≥0∞) :
-    NullMeasurableSet s (c • μ) := by
-  obtain ⟨t, ht, hst⟩ := h
-  exact ⟨t, ht, hst.filter_mono (ae_smul_measure_le c)⟩
+    NullMeasurableSet s (c • μ) :=
+  eventuallyMeasurableSpace_anti (ae_smul_measure_le c) _ h
 
 lemma nullMeasurableSet_smul_measure_iff {c : ℝ≥0∞} (hc : c ≠ 0) :
     NullMeasurableSet s (c • μ) ↔ NullMeasurableSet s μ := by

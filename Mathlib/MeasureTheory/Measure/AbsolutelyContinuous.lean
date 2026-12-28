@@ -192,9 +192,8 @@ protected theorem AEDisjoint.of_absolutelyContinuous
     AEDisjoint ν s t := h' h
 
 theorem NullMeasurableSet.mono_ac (h : NullMeasurableSet s μ) (hle : ν ≪ μ) :
-    NullMeasurableSet s ν := by
-  obtain ⟨t, ht, hst⟩ := h
-  exact ⟨t, ht, hst.filter_mono (ν.ae_le_iff_absolutelyContinuous.2 hle)⟩
+    NullMeasurableSet s ν :=
+  eventuallyMeasurableSpace_anti hle.ae_le _ h
 
 theorem ae_eq_comp' {ν : Measure β} {f : α → β} {g g' : β → δ} (hf : AEMeasurable f μ)
     (h : g =ᵐ[ν] g') (h2 : μ.map f ≪ ν) : g ∘ f =ᵐ[μ] g' ∘ f :=
