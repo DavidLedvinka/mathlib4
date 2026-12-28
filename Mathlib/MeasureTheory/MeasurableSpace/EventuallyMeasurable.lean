@@ -107,8 +107,10 @@ variable {m l} {f g : α → β} {h : β → γ}
 theorem Measurable.eventuallyMeasurable (hf : Measurable f) : EventuallyMeasurable m l f :=
   hf.le le_eventuallyMeasurableSpace
 
-theorem EventuallyMeasurable.comp (hh : EventuallyMeasurable inferInstance (l.map f) h)
-    (hf : EventuallyMeasurable m l f) : EventuallyMeasurable m l (h ∘ f) := by
+omit [MeasurableSpace β] in
+theorem EventuallyMeasurable.comp {mβ : MeasurableSpace β}
+    (hh : EventuallyMeasurable mβ (l.map f) h) (hf : EventuallyMeasurable m l f) :
+    EventuallyMeasurable m l (h ∘ f) := by
   intro s hs
   obtain ⟨t, ht, hst⟩ := hh hs
   exact EventuallyMeasurableSet.congr (hf ht) (eventuallyEqSet_map.mp hst)
