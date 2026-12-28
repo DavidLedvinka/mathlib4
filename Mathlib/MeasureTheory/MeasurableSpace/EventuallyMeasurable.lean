@@ -111,7 +111,7 @@ theorem EventuallyMeasurable.comp (hh : EventuallyMeasurable inferInstance (l.ma
     (hf : EventuallyMeasurable m l f) : EventuallyMeasurable m l (h ∘ f) := by
   intro s hs
   obtain ⟨t, ht, hst⟩ := hh hs
-  exact EventuallyMeasurableSet.congr (hf ht) (eventually_map.mp hst.mem_iff).set_eq
+  exact EventuallyMeasurableSet.congr (hf ht) (eventuallyEqSet_map.mp hst)
 
 theorem Measurable.comp_eventuallyMeasurable (hh : Measurable h) (hf : EventuallyMeasurable m l f) :
     EventuallyMeasurable m l (h ∘ f) :=
