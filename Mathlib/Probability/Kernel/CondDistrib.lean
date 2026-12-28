@@ -234,9 +234,8 @@ variable {mΩ} in
 lemma condDistrib_fst_prod {γ : Type*} {mγ : MeasurableSpace γ}
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) (ν : Measure γ) [IsProbabilityMeasure ν] :
     condDistrib (fun ω ↦ Y ω.1) (fun ω ↦ X ω.1) (μ.prod ν) =ᵐ[μ.map X] condDistrib Y X μ := by
-  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.fst (α := α) (β := γ))
-      (ν := μ.prod ν) (mα := inferInstance) (mβ := inferInstance)
-      (by simpa) (by simpa) (by fun_prop)
+  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.fst) (ν := μ.prod ν)
+    (by simpa) (by simpa) (by fun_prop)
   rw [← AEMeasurable.map_map_of_aemeasurable (by simpa) (by fun_prop)] at h_map
   simp only [Measure.map_fst_prod, measure_univ, one_smul] at h_map
   exact h_map.symm
@@ -245,9 +244,8 @@ variable {mΩ} in
 lemma condDistrib_snd_prod {γ : Type*} {mγ : MeasurableSpace γ}
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) (ν : Measure γ) [IsProbabilityMeasure ν] :
     condDistrib (fun ω ↦ Y ω.2) (fun ω ↦ X ω.2) (ν.prod μ) =ᵐ[μ.map X] condDistrib Y X μ := by
-  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.snd (β := α) (α := γ))
-      (ν := ν.prod μ) (mα := inferInstance) (mβ := inferInstance)
-      (by simpa) (by simpa) (by fun_prop)
+  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.snd) (ν := ν.prod μ)
+    (by simpa) (by simpa) (by fun_prop)
   rw [← AEMeasurable.map_map_of_aemeasurable (by simpa) (by fun_prop)] at h_map
   simp only [Measure.map_snd_prod, measure_univ, one_smul] at h_map
   exact h_map.symm
@@ -423,7 +421,7 @@ theorem _root_.MeasureTheory.Integrable.comp_snd_map_prodMk
     {Ω} {mΩ : MeasurableSpace Ω} {X : Ω → β} {μ : Measure Ω} (hX : AEMeasurable X μ)
     {f : Ω → F} (hf_int : Integrable f μ) :
     Integrable (fun x : β × Ω => f x.2) (μ.map fun ω => (X ω, ω)) := by
-  have hf := hf_int.1.comp_snd_map_prodMk hX (mΩ := mΩ) (mβ := mβ)
+  have hf := hf_int.1.comp_snd_map_prodMk hX
   refine ⟨hf, ?_⟩
   rw [hasFiniteIntegral_iff_eNorm, lintegral_map' hf.eNorm (hX.prodMk aemeasurable_id)]
   exact hf_int.2

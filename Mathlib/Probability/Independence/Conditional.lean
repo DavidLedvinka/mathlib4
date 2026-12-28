@@ -801,7 +801,7 @@ of `f` given `m'`: almost surely, `(condExpKernel μ m').map f ω s = μ⟦f ⁻
 lemma condIndepFun_iff_map_prod_eq_prod_comp_trim
     {mβ : MeasurableSpace β} {mβ' : MeasurableSpace β'} (hf : Measurable f) (hg : Measurable g) :
     CondIndepFun m' hm' f g μ
-      ↔ @Measure.map _ _ _ (m'.prod _) (fun ω ↦ (ω, f ω, g ω)) μ
+      ↔ μ.map (mβ := m'.prod _) (fun ω ↦ (ω, f ω, g ω))
         = (Kernel.id ×ₖ ((condExpKernel μ m').map f ×ₖ (condExpKernel μ m').map g))
           ∘ₘ μ.trim hm' := by
   rw [condIndepFun_iff_compProd_map_prod_eq_compProd_prod_map_map hf hg]
@@ -827,8 +827,8 @@ theorem condIndepFun_iff_map_prod_eq_prod_condDistrib_prod_condDistrib
   have h_left {s : Set γ} {t : Set β} {u : Set β'} (hs : MeasurableSet s) (ht : MeasurableSet t)
       (hu : MeasurableSet u) :
       (μ.map (fun ω ↦ (k ω, f ω, g ω))) (s ×ˢ t ×ˢ u) =
-        (@Measure.map _ _ _ ((mγ.comap k).prod inferInstance)
-          (fun ω ↦ (ω, f ω, g ω)) μ) ((k ⁻¹' s) ×ˢ t ×ˢ u) := by
+        μ.map (mβ := (mγ.comap k).prod inferInstance) (fun ω ↦ (ω, f ω, g ω))
+          ((k ⁻¹' s) ×ˢ t ×ˢ u) := by
     rw [Measure.map_apply (by fun_prop) (hs.prod (ht.prod hu)),
       Measure.map_apply _ ((hk_meas hs).prod (ht.prod hu))]
     · simp [Set.mk_preimage_prod]

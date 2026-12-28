@@ -84,7 +84,7 @@ the restriction of `Measure` to (sub-)probability spaces.)
 def Measure : MeasCat ⥤ MeasCat where
   obj X := of (@MeasureTheory.Measure X.carrier X.str)
   map f := ⟨Measure.map (⇑f), Measure.measurable_map f.val f.property⟩
-  map_id X := Subtype.ext <| funext fun μ => @Measure.map_id X.carrier X.str μ
+  map_id _ := Subtype.ext <| funext fun _ => Measure.map_id
   map_comp := fun ⟨_, hf⟩ ⟨_, hg⟩ => Subtype.ext <| funext fun _ => (Measure.map_map hg hf).symm
 
 /-- The Giry monad, i.e. the monadic structure associated with `Measure`. -/
