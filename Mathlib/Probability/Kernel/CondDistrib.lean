@@ -49,7 +49,7 @@ open scoped ENNReal MeasureTheory ProbabilityTheory
 
 namespace ProbabilityTheory
 
-variable {α β Ω F : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω]
+variable {α β Ω F : Type*} [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
   [Nonempty Ω] [NormedAddCommGroup F] {mα : MeasurableSpace α} {μ : Measure α} [IsFiniteMeasure μ]
   {X : α → β} {Y : α → Ω}
 
@@ -68,6 +68,7 @@ instance [MeasurableSpace β] : IsMarkovKernel (condDistrib Y X μ) := by
 
 variable {mβ : MeasurableSpace β} {s : Set Ω} {t : Set β} {f : β × Ω → F}
 
+variable {mΩ} in
 /-- If the singleton `{x}` has non-zero mass for `μ.map X`, then for all `s : Set Ω`,
 `condDistrib Y X μ x s = (μ.map X {x})⁻¹ * μ.map (fun a => (X a, Y a)) ({x} ×ˢ s)` . -/
 lemma condDistrib_apply_of_ne_zero [MeasurableSingletonClass β] (hX : Measurable X)
@@ -77,10 +78,12 @@ lemma condDistrib_apply_of_ne_zero [MeasurableSingletonClass β] (hX : Measurabl
   · rw [Measure.fst_map_prodMk hX hY]
   · rwa [Measure.fst_map_prodMk hX hY]
 
+variable {mΩ} in
 lemma compProd_map_condDistrib (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
     (μ.map X) ⊗ₘ condDistrib Y X μ = μ.map fun a ↦ (X a, Y a) := by
   rw [condDistrib, ← Measure.fst_map_prodMk₀ hX hY, Measure.disintegrate]
 
+variable {mΩ} in
 lemma condDistrib_comp_map (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
     condDistrib Y X μ ∘ₘ (μ.map X) = μ.map Y := by
   rw [← Measure.snd_compProd, compProd_map_condDistrib hX hY, Measure.snd_map_prodMk₀ hX hY]
@@ -106,6 +109,7 @@ theorem measurable_condDistrib (hs : MeasurableSet s) :
     Measurable[mβ.comap X] fun a => condDistrib Y X μ (X a) s :=
   (Kernel.measurable_coe _ hs).comp (Measurable.of_comap_le le_rfl)
 
+variable {mΩ} in
 theorem _root_.MeasureTheory.AEStronglyMeasurable.ae_integrable_condDistrib_map_iff
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ)
     (hf : AEStronglyMeasurable f (μ.map fun a => (X a, Y a))) :
@@ -120,11 +124,13 @@ theorem _root_.MeasureTheory.StronglyMeasurable.integral_condDistrib (hf : Stron
     StronglyMeasurable (fun x ↦ ∫ y, f (x, y) ∂condDistrib Y X μ x) := by
   rw [condDistrib]; exact hf.integral_kernel_prod_right'
 
+variable {mΩ} in
 theorem _root_.MeasureTheory.AEStronglyMeasurable.integral_condDistrib_map (hX : AEMeasurable X μ)
     (hY : AEMeasurable Y μ) (hf : AEStronglyMeasurable f (μ.map fun a => (X a, Y a))) :
     AEStronglyMeasurable (fun x => ∫ y, f (x, y) ∂condDistrib Y X μ x) (μ.map X) := by
   rw [← Measure.fst_map_prodMk₀ hX hY, condDistrib]; exact hf.integral_condKernel
 
+variable {mΩ} in
 theorem _root_.MeasureTheory.AEStronglyMeasurable.integral_condDistrib (hX : AEMeasurable X μ)
     (hY : AEMeasurable Y μ) (hf : AEStronglyMeasurable f (μ.map fun a => (X a, Y a))) :
     AEStronglyMeasurable (fun a => ∫ y, f (X a, y) ∂condDistrib Y X μ (X a)) μ :=
@@ -134,12 +140,17 @@ theorem stronglyMeasurable_integral_condDistrib (hf : StronglyMeasurable f) :
     StronglyMeasurable[mβ.comap X] (fun a ↦ ∫ y, f (X a, y) ∂condDistrib Y X μ (X a)) :=
   (hf.integral_condDistrib).comp_measurable <| Measurable.of_comap_le le_rfl
 
+variable {mΩ} in
 theorem aestronglyMeasurable_integral_condDistrib (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ)
     (hf : AEStronglyMeasurable f (μ.map fun a => (X a, Y a))) :
     AEStronglyMeasurable[mβ.comap X] (fun a => ∫ y, f (X a, y) ∂condDistrib Y X μ (X a)) μ :=
   (hf.integral_condDistrib_map hX hY).comp_ae_measurable' hX
 
 end Measurability
+
+section
+
+variable {mΩ}
 
 /-- `condDistrib` is a.e. uniquely defined as the kernel satisfying the defining property of
 `condKernel`. -/
@@ -197,6 +208,8 @@ lemma condDistrib_comp_self (hX : AEMeasurable X μ) {f : β → Ω} (hf : Measu
 lemma condDistrib_self (hY : AEMeasurable Y μ) : condDistrib Y Y μ =ᵐ[μ.map Y] Kernel.id := by
   simpa using! condDistrib_comp_self hY measurable_id
 
+end
+
 lemma condDistrib_const (hX : AEMeasurable X μ) (c : Ω) :
     condDistrib (fun _ ↦ c) X μ =ᵐ[μ.map X]
       Kernel.deterministic (mα := mβ) (fun _ ↦ c) (by fun_prop) := by
@@ -205,6 +218,7 @@ lemma condDistrib_const (hX : AEMeasurable X μ) (c : Ω) :
   filter_upwards [condDistrib_comp_self hX (measurable_const (a := c))] with b hb
   rw [hb]
 
+variable {mΩ} in
 lemma condDistrib_map {γ : Type*} {mγ : MeasurableSpace γ}
     {ν : Measure γ} [IsFiniteMeasure ν] {f : γ → α}
     (hX : AEMeasurable X (ν.map f)) (hY : AEMeasurable Y (ν.map f)) (hf : AEMeasurable f ν) :
@@ -216,22 +230,22 @@ lemma condDistrib_map {γ : Type*} {mγ : MeasurableSpace γ}
     AEMeasurable.map_map_of_aemeasurable (by fun_prop) hf]
   simp [Function.comp_def]
 
+variable {mΩ} in
 lemma condDistrib_fst_prod {γ : Type*} {mγ : MeasurableSpace γ}
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) (ν : Measure γ) [IsProbabilityMeasure ν] :
     condDistrib (fun ω ↦ Y ω.1) (fun ω ↦ X ω.1) (μ.prod ν) =ᵐ[μ.map X] condDistrib Y X μ := by
-  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.fst (α := α) (β := γ))
-      (ν := μ.prod ν) (mα := inferInstance) (mβ := inferInstance)
-      (by simpa) (by simpa) (by fun_prop)
+  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.fst) (ν := μ.prod ν)
+    (by simpa) (by simpa) (by fun_prop)
   rw [← AEMeasurable.map_map_of_aemeasurable (by simpa) (by fun_prop)] at h_map
   simp only [Measure.map_fst_prod, measure_univ, one_smul] at h_map
   exact h_map.symm
 
+variable {mΩ} in
 lemma condDistrib_snd_prod {γ : Type*} {mγ : MeasurableSpace γ}
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) (ν : Measure γ) [IsProbabilityMeasure ν] :
     condDistrib (fun ω ↦ Y ω.2) (fun ω ↦ X ω.2) (ν.prod μ) =ᵐ[μ.map X] condDistrib Y X μ := by
-  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.snd (β := α) (α := γ))
-      (ν := ν.prod μ) (mα := inferInstance) (mβ := inferInstance)
-      (by simpa) (by simpa) (by fun_prop)
+  have h_map := condDistrib_map (X := X) (Y := Y) (f := Prod.snd) (ν := ν.prod μ)
+    (by simpa) (by simpa) (by fun_prop)
   rw [← AEMeasurable.map_map_of_aemeasurable (by simpa) (by fun_prop)] at h_map
   simp only [Measure.map_snd_prod, measure_univ, one_smul] at h_map
   exact h_map.symm
@@ -247,6 +261,8 @@ theorem integrable_toReal_condDistrib (hX : AEMeasurable X μ) (hs : MeasurableS
       ∫⁻ a, condDistrib Y X μ (X a) s ∂μ ≤ ∫⁻ _, 1 ∂μ := lintegral_mono fun a => prob_le_one
       _ = μ univ := lintegral_one
       _ < ∞ := measure_lt_top _ _
+
+variable {mΩ}
 
 theorem _root_.MeasureTheory.Integrable.condDistrib_ae_map (hX : AEMeasurable X μ)
     (hY : AEMeasurable Y μ) (hf_int : Integrable f (μ.map fun a => (X a, Y a))) :
@@ -323,6 +339,7 @@ theorem condDistrib_ae_eq_condExp (hX : Measurable X) (hY : Measurable Y) (hs : 
       measureReal_def]
   · exact (measurable_condDistrib hs).ennreal_toReal.aestronglyMeasurable
 
+variable {mΩ} in
 /-- The conditional expectation of a function `f` of the product `(X, Y)` is almost everywhere equal
 to the integral of `y ↦ f(X, y)` against the `condDistrib` kernel. -/
 theorem condExp_prod_ae_eq_integral_condDistrib' [NormedSpace ℝ F] [CompleteSpace F]
@@ -348,6 +365,7 @@ theorem condExp_prod_ae_eq_integral_condDistrib' [NormedSpace ℝ F] [CompleteSp
       mk_preimage_prod, preimage_univ, inter_univ]
   · exact aestronglyMeasurable_integral_condDistrib hX.aemeasurable hY hf_int.1
 
+variable {mΩ} in
 /-- The conditional expectation of a function `f` of the product `(X, Y)` is almost everywhere equal
 to the integral of `y ↦ f(X, y)` against the `condDistrib` kernel. -/
 theorem condExp_prod_ae_eq_integral_condDistrib₀ [NormedSpace ℝ F] [CompleteSpace F]
@@ -403,7 +421,7 @@ theorem _root_.MeasureTheory.Integrable.comp_snd_map_prodMk
     {Ω} {mΩ : MeasurableSpace Ω} {X : Ω → β} {μ : Measure Ω} (hX : AEMeasurable X μ)
     {f : Ω → F} (hf_int : Integrable f μ) :
     Integrable (fun x : β × Ω => f x.2) (μ.map fun ω => (X ω, ω)) := by
-  have hf := hf_int.1.comp_snd_map_prodMk hX (mΩ := mΩ) (mβ := mβ)
+  have hf := hf_int.1.comp_snd_map_prodMk hX
   refine ⟨hf, ?_⟩
   rw [hasFiniteIntegral_iff_eNorm, lintegral_map' hf.eNorm (hX.prodMk aemeasurable_id)]
   exact hf_int.2

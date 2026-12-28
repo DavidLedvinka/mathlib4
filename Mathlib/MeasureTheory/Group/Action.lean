@@ -206,8 +206,9 @@ section SMulHomClass
 
 universe uM uN uα uβ
 variable {M : Type uM} {N : Type uN} {α : Type uα} {β : Type uβ}
-  [MeasurableSpace α] [MeasurableSpace β]
+  [mα : MeasurableSpace α] [mβ : MeasurableSpace β]
 
+variable {mα mβ} in
 @[to_additive]
 theorem smulInvariantMeasure_map [SMul M α] [SMul M β]
     [MeasurableConstSMul M β]

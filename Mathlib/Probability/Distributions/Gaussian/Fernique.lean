@@ -36,7 +36,7 @@ open scoped ENNReal NNReal Real Topology
 
 namespace ProbabilityTheory.IsGaussian
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [mE : MeasurableSpace E]
   {μ : Measure E} [IsGaussian μ]
 
 /-- Characteristic function of a centered Gaussian measure.
@@ -52,6 +52,7 @@ variable [BorelSpace E]
 
 section Rotation
 
+variable {mE} in
 /-- For a centered Gaussian measure `μ`, the product measure `μ.prod μ` is invariant under rotation.
 The hypothesis `∀ L : StrongDual ℝ E, μ[L] = 0` is equivalent to the simpler
 `μ[id] = 0`, but at this point we don't know yet that `μ` has a first moment so we can't use it.
@@ -97,6 +98,7 @@ section Fernique
 
 variable [SecondCountableTopology E]
 
+variable {mE} in
 /-- The convolution of a Gaussian measure `μ` and its map by `x ↦ -x` is centered. -/
 lemma integral_dual_conv_map_neg_eq_zero (L : StrongDual ℝ E) :
     (μ ∗ (μ.map (ContinuousLinearEquiv.neg ℝ)))[L] = 0 := by
@@ -114,6 +116,7 @@ lemma integral_dual_conv_map_neg_eq_zero (L : StrongDual ℝ E) :
     rw [integral_map (by fun_prop) (by fun_prop)]
     simp [integral_neg]
 
+variable {mE} in
 /-- If `x ↦ exp (C * ‖x‖ ^ 2)` is integrable with respect to the centered Gaussian
 `μ ∗ (μ.map (ContinuousLinearEquiv.neg ℝ))`, then for all `C' < C`, `x ↦ exp (C' * ‖x‖ ^ 2)`
 is integrable with respect to `μ`. -/
@@ -248,6 +251,7 @@ lemma charFunDual_eq_of_integral_eq_zero (hμ : μ[id] = 0) (L : StrongDual ℝ 
   simp only [id_eq] at hμ
   simp [integral_dual, hμ]
 
+variable {mE} in
 /-- For a centered Gaussian measure `μ`, the product measure `μ.prod μ` is invariant under
 rotation. -/
 lemma map_rotation_eq_self (hμ : μ[id] = 0) (θ : ℝ) :

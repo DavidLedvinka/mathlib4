@@ -176,7 +176,7 @@ theorem MeasurableEmbedding.essSup_map_measure (hf : MeasurableEmbedding f)
   rw [eventually_map] at h_le ⊢
   exact hf.ae_map_iff.mpr h_le
 
-variable [MeasurableSpace β] [TopologicalSpace β] [SecondCountableTopology β]
+variable {_ : MeasurableSpace β} [TopologicalSpace β] [SecondCountableTopology β]
   [OrderClosedTopology β] [OpensMeasurableSpace β]
 
 theorem essSup_map_measure_of_measurable (hg : Measurable g) (hf : AEMeasurable f μ)

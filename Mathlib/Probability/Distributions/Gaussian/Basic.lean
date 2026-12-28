@@ -103,7 +103,7 @@ lemma isGaussian_map_of_measurable {E F : Type*} [TopologicalSpace E] [AddCommMo
   rw [Measure.map_map (by fun_prop) hL, ← ContinuousLinearMap.coe_comp,
     IsGaussian.map_eq_gaussianReal]
 
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [mE : MeasurableSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] [BorelSpace F]
   {μ : Measure E} [IsGaussian μ]
 
@@ -208,6 +208,7 @@ lemma IsGaussian.of_subsingleton [Subsingleton E] [IsProbabilityMeasure μ] :
   apply Subsingleton.set_cases (p := fun s ↦ μ s = _)
   all_goals simp
 
+variable {mE} in
 lemma isGaussian_map_equiv_iff {μ : Measure E} (L : E ≃L[ℝ] F) :
     IsGaussian (μ.map L) ↔ IsGaussian μ := by
   refine ⟨fun h ↦ ?_, fun _ ↦ inferInstance⟩

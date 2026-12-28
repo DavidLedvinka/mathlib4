@@ -28,7 +28,7 @@ namespace MeasureTheory
 namespace Measure
 open scoped ENNReal
 
-variable {M : Type*} [Monoid M] [MeasurableSpace M]
+variable {M : Type*} [Monoid M] [mM : MeasurableSpace M]
 
 /-- Multiplicative convolution of measures. -/
 @[to_additive /-- Additive convolution of measures. -/]
@@ -53,6 +53,7 @@ theorem lintegral_mconv [MeasurableMul₂ M] {μ ν : Measure M} [SFinite ν]
     ∫⁻ z, f z ∂(μ ∗ₘ ν) = ∫⁻ x, ∫⁻ y, f (x * y) ∂ν ∂μ := by
   rw [lintegral_mconv_eq_lintegral_prod hf, lintegral_prod _ (by fun_prop)]
 
+variable {mM} in
 @[to_additive]
 lemma dirac_mconv [MeasurableMul₂ M] (x : M) (μ : Measure M) [SFinite μ] :
     (dirac x) ∗ₘ μ = μ.map (fun y ↦ x * y) := by
@@ -60,6 +61,7 @@ lemma dirac_mconv [MeasurableMul₂ M] (x : M) (μ : Measure M) [SFinite μ] :
   rw [dirac_prod, map_map (by fun_prop) (by fun_prop)]
   simp [Function.comp_def]
 
+variable {mM} in
 @[to_additive]
 lemma mconv_dirac [MeasurableMul₂ M] (μ : Measure M) [SFinite μ] (x : M) :
     μ ∗ₘ (dirac x) = μ.map (fun y ↦ y * x) := by

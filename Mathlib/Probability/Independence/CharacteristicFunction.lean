@@ -130,7 +130,7 @@ variable {ι : Type*} {s : Finset ι}
 
 section Sum
 
-variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
+variable {E : Type*} {_ : MeasurableSpace E} [NormedAddCommGroup E]
     [BorelSpace E] [SecondCountableTopology E] {X : ι → Ω → E}
 
 lemma iIndepFun.charFunDual_map_finsetSum_eq_prod [NormedSpace ℝ E]

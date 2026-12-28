@@ -25,7 +25,7 @@ open scoped ENNReal NNReal
 
 noncomputable section
 
-variable {α β δ : Type*} [MeasurableSpace α] [MeasurableSpace β] {s : Set α} {a : α}
+variable {α β δ : Type*} [mα : MeasurableSpace α] [mβ : MeasurableSpace β] {s : Set α} {a : α}
 
 namespace MeasureTheory
 
@@ -87,6 +87,7 @@ theorem dirac_real_apply [MeasurableSingletonClass α] (a : α) (s : Set α) :
     (dirac a).real s = s.indicator 1 a :=
   dirac_real_apply₀ a nullMeasurableSet_dirac
 
+variable {mα} in
 @[simp]
 lemma map_const (μ : Measure α) (c : β) : μ.map (fun _ ↦ c) = (μ Set.univ) • dirac c := by
   ext s hs
@@ -124,6 +125,7 @@ theorem _root_.MeasureTheory.ext_iff_measureReal_singleton [Countable α]
 
 alias ⟨_, ext_of_measureReal_singleton⟩ := MeasureTheory.ext_iff_measureReal_singleton
 
+variable {mα mβ} in
 /-- If `f` is a map with countable codomain, then `μ.map f` is a sum of Dirac measures. -/
 theorem map_eq_sum [Countable β] [MeasurableSingletonClass β] (μ : Measure α) (f : α → β)
     (hf : Measurable f) : μ.map f = sum fun b : β => μ (f ⁻¹' {b}) • dirac b := by
@@ -205,6 +207,7 @@ lemma aemeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → β} 
     AEMeasurable f (dirac a) :=
   aemeasurable_dirac' (measurableSet_singleton a)
 
+variable {mα mβ} in
 @[simp]
 theorem Measure.map_dirac₀ {f : α → β} (hf : AEMeasurable f (dirac a)) :
     (dirac a).map f = dirac (f a) := by
@@ -212,6 +215,7 @@ theorem Measure.map_dirac₀ {f : α → β} (hf : AEMeasurable f (dirac a)) :
   ext s hs
   simp [map_apply_of_aemeasurable hf hs, dirac_apply₀ _ (hf.nullMeasurable hs), hs, Set.indicator]
 
+variable {mα mβ} in
 @[simp]
 theorem Measure.map_dirac' {f : α → β} (hf : Measurable f) (a : α) :
     (dirac a).map f = dirac (f a) :=

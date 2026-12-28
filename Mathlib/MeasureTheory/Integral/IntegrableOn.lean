@@ -293,7 +293,7 @@ theorem integrableOn_add_measure [PseudoMetrizableSpace ε] :
     ⟨h.mono_measure (Measure.le_add_right le_rfl), h.mono_measure (Measure.le_add_left le_rfl)⟩,
     fun h => h.1.add_measure h.2⟩
 
-theorem _root_.MeasurableEmbedding.integrableOn_map_iff [MeasurableSpace X] {e : α → X}
+theorem _root_.MeasurableEmbedding.integrableOn_map_iff {_ : MeasurableSpace X} {e : α → X}
     (he : MeasurableEmbedding e) {f : X → ε} {μ : Measure α} {s : Set X} :
     IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
   simp_rw [IntegrableOn, he.restrict_map, he.integrable_map_iff]
@@ -313,7 +313,7 @@ theorem integrableOn_iff_comap_subtypeVal (hs : MeasurableSet s) :
     IntegrableOn f s μ ↔ Integrable (f ∘ (↑) : s → ε) (μ.comap (↑)) := by
   rw [← (MeasurableEmbedding.subtypeVal hs).integrableOn_range_iff_comap, Subtype.range_val]
 
-theorem integrableOn_map_equiv [MeasurableSpace X] (e : α ≃ᵐ X) {f : X → ε} {μ : Measure α}
+theorem integrableOn_map_equiv {_ : MeasurableSpace X} (e : α ≃ᵐ X) {f : X → ε} {μ : Measure α}
     {s : Set X} : IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
   simp [IntegrableOn, e.restrict_map, integrable_map_equiv e]
 
@@ -528,7 +528,7 @@ def IntegrableAtFilter (f : α → ε) (l : Filter α) (μ : Measure α := by vo
 
 variable {l l' : Filter α}
 
-theorem _root_.MeasurableEmbedding.integrableAtFilter_map_iff [MeasurableSpace X] {e : α → X}
+theorem _root_.MeasurableEmbedding.integrableAtFilter_map_iff {_ : MeasurableSpace X} {e : α → X}
     (he : MeasurableEmbedding e) {f : X → ε} :
     IntegrableAtFilter f (l.map e) (μ.map e) ↔ IntegrableAtFilter (f ∘ e) l μ := by
   simp_rw [IntegrableAtFilter, he.integrableOn_map_iff]

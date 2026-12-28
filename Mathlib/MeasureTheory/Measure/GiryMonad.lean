@@ -324,7 +324,7 @@ theorem bind_bind {γ} [MeasurableSpace γ] {m : Measure α} {f : α → Measure
   · exact (aemeasurable_bind hg).comp_aemeasurable hf
   · exact (measurable_coe hs).comp_aemeasurable hg
 
-theorem map_bind {γ} [MeasurableSpace γ] {m : Measure α} {f : α → Measure β} {g : β → γ}
+theorem map_bind {γ} {_ : MeasurableSpace γ} {m : Measure α} {f : α → Measure β} {g : β → γ}
     (hf : AEMeasurable f m) (hg : AEMeasurable g (m.bind f)) :
     map g (bind m f) = bind m fun a ↦ map g (f a) := by
   ext1 s hs
@@ -333,7 +333,7 @@ theorem map_bind {γ} [MeasurableSpace γ] {m : Measure α} {f : α → Measure 
   exact lintegral_congr_ae <|
     (hf.ae_of_bind hg).mono fun a ha ↦ (map_apply_of_aemeasurable ha hs).symm
 
-theorem bind_map {γ} [MeasurableSpace γ] {m : Measure α} {f : α → β} {g : β → Measure γ}
+theorem bind_map {γ} {_ : MeasurableSpace γ} {m : Measure α} {f : α → β} {g : β → Measure γ}
     (hf : AEMeasurable f m) (hg : AEMeasurable g (m.map f)) :
     bind (map f m) g = bind m fun a ↦ g (f a) := by
   ext1 s hs

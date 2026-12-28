@@ -47,6 +47,7 @@ lemma HasGaussianLaw.congr {Y : Ω → E} (hX : HasGaussianLaw X P) (h : X =ᵐ[
     rw [← Measure.map_congr h]
     exact hX.isGaussian_map
 
+variable {mE} in
 lemma IsGaussian.hasGaussianLaw [IsGaussian (P.map X)] (hX : AEMeasurable X P) :
     HasGaussianLaw X P where
   isGaussian_map := inferInstance
@@ -84,11 +85,11 @@ end Basic
 
 namespace HasGaussianLaw
 
-variable [NormedAddCommGroup E] [MeasurableSpace E] {X : Ω → E}
+variable [NormedAddCommGroup E] [mE : MeasurableSpace E] {X : Ω → E}
 
 section OpensMeasurableSpace
 
-variable [OpensMeasurableSpace E]
+variable {mE} [OpensMeasurableSpace E]
 
 lemma charFun_map_eq [InnerProductSpace ℝ E] (t : E) (hX : HasGaussianLaw X P) :
     charFun (P.map X) t = exp ((P[fun ω ↦ ⟪t, X ω⟫] : ℝ) * I - Var[fun ω ↦ ⟪t, X ω⟫; P] / 2) := by
@@ -126,7 +127,7 @@ lemma charFunDual_map_eq_fun (L : StrongDual ℝ E) (hX : HasGaussianLaw X P) :
     charFunDual (P.map X) L = exp ((∫ ω, L (X ω) ∂P) * I - Var[fun ω ↦ L (X ω); P] / 2) := by
   rw [hX.charFunDual_map_eq, Function.comp_def]
 
-variable [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] [BorelSpace F]
+variable [mE] [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F] [BorelSpace F]
 
 lemma map (hX : HasGaussianLaw X P) (L : E →L[ℝ] F) : HasGaussianLaw (L ∘ X) P :=
   hX.map_of_measurable L (by fun_prop)

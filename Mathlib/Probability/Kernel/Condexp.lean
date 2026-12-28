@@ -44,13 +44,13 @@ variable {Ω F : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω} {f : Ω �
 theorem _root_.MeasureTheory.AEStronglyMeasurable.comp_snd_map_prod_id (hm : m ≤ mΩ)
     [TopologicalSpace F] (hf : AEStronglyMeasurable f μ) :
     AEStronglyMeasurable[m.prod mΩ] (fun x : Ω × Ω => f x.2)
-      (@Measure.map Ω (Ω × Ω) mΩ (m.prod mΩ) Function.diag μ) :=
-  hf.comp_snd_map_prodMk (@Measurable.aemeasurable Ω Ω mΩ m id μ (measurable_id'' hm))
+      (μ.map (mβ := m.prod mΩ) Function.diag) :=
+  hf.comp_snd_map_prodMk (aemeasurable_id'' μ hm)
 
 theorem _root_.MeasureTheory.Integrable.comp_snd_map_prod_id (hm : m ≤ mΩ) [NormedAddCommGroup F]
     (hf : Integrable f μ) : Integrable (fun x : Ω × Ω => f x.2)
-      (@Measure.map Ω (Ω × Ω) mΩ (m.prod mΩ) Function.diag μ) :=
-  hf.comp_snd_map_prodMk (@Measurable.aemeasurable Ω Ω mΩ m id μ (measurable_id'' hm))
+      (μ.map (mβ := m.prod mΩ) Function.diag) :=
+  hf.comp_snd_map_prodMk (aemeasurable_id'' μ hm)
 
 end AuxLemmas
 
@@ -86,23 +86,22 @@ instance : IsMarkovKernel (condExpKernel μ m) := by
   · exact ⟨fun a ↦ (IsEmpty.false a).elim⟩
   · simpa [condExpKernel, h] using by infer_instance
 
+variable {mΩ} in
 lemma compProd_trim_condExpKernel (hm : m ≤ mΩ) :
     (μ.trim hm) ⊗ₘ condExpKernel μ m
-      = @Measure.map Ω (Ω × Ω) mΩ (m.prod mΩ) Function.diag μ := by
+      = μ.map (mβ := m.prod mΩ) Function.diag := by
   rcases isEmpty_or_nonempty Ω with h | h
   · simp [Measure.eq_zero_of_isEmpty μ]
   rw [condExpKernel_eq, trim_eq_map hm]
   have : m ⊓ mΩ = m := inf_of_le_left hm
   refine (congrArg _ (Kernel.ext fun a => Measure.ext fun s hs => ?_)).trans
-    (compProd_map_condDistrib (@Measurable.aemeasurable Ω Ω mΩ m id μ (measurable_id'' hm))
-      aemeasurable_id)
+    (compProd_map_condDistrib (aemeasurable_id'' μ hm) aemeasurable_id)
   simp only [Kernel.coe_comap, Function.comp_apply, id_eq]
   congr
 
 lemma condExpKernel_comp_trim (hm : m ≤ mΩ) : condExpKernel μ m ∘ₘ μ.trim hm = μ := by
   rw [← Measure.snd_compProd, compProd_trim_condExpKernel]
-  exact (@Measure.snd_map_prodMk Ω Ω Ω mΩ m mΩ id id μ (measurable_id'' hm) measurable_id).trans
-    Measure.map_id
+  exact (Measure.snd_map_prodMk (measurable_id'' hm) measurable_id).trans Measure.map_id
 
 section Measurability
 

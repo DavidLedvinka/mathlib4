@@ -148,7 +148,7 @@ theorem _root_.HasCompactSupport.convolution_integrand_bound_left (hcf : HasComp
 end NoMeasurability
 
 section Measurability
-variable [MeasurableSpace G] {μ ν : Measure G}
+variable [mG : MeasurableSpace G] {μ ν : Measure G}
 
 /-- The convolution of `f` and `g` exists at `x` when the function `t ↦ L (f t) (g (x - t))` is
 integrable. There are various conditions on `f` and `g` to prove this. -/
@@ -173,6 +173,7 @@ section Group
 
 variable [AddGroup G]
 
+variable {mG} in
 theorem AEStronglyMeasurable.convolution_integrand' [MeasurableAdd₂ G]
     [MeasurableNeg G] (hf : AEStronglyMeasurable f ν)
     (hg : AEStronglyMeasurable g <| map (fun p : G × G => p.1 - p.2) (μ.prod ν)) :
@@ -181,7 +182,7 @@ theorem AEStronglyMeasurable.convolution_integrand' [MeasurableAdd₂ G]
 
 section
 
-variable [MeasurableAdd G] [MeasurableNeg G]
+variable {mG} [MeasurableAdd G] [MeasurableNeg G]
 
 theorem AEStronglyMeasurable.convolution_integrand_snd'
     (hf : AEStronglyMeasurable f μ) {x : G}

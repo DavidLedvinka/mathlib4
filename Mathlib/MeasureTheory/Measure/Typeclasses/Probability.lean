@@ -23,7 +23,7 @@ namespace MeasureTheory
 
 open Set Measure Filter Function ENNReal
 
-variable {α β : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α} {s : Set α}
+variable {α β : Type*} {m0 : MeasurableSpace α} [mβ : MeasurableSpace β] {μ : Measure α} {s : Set α}
 
 section IsZeroOrProbabilityMeasure
 
@@ -130,12 +130,14 @@ instance {f : α → β} : IsProbabilityMeasure (map f μ) where
       simp [hμ] at this
     · exact dirac_apply_of_mem <| mem_univ _
 
+variable {mβ} in
 theorem Measure.isProbabilityMeasure_of_map {μ : Measure α} {f : α → β}
     [IsProbabilityMeasure (μ.map f)] (hf : AEMeasurable f μ) : IsProbabilityMeasure μ where
   measure_univ := by
     rw [← Set.preimage_univ (f := f), ← map_apply_of_aemeasurable hf .univ]
     exact IsProbabilityMeasure.measure_univ
 
+variable {mβ} in
 theorem Measure.isProbabilityMeasure_map_iff {μ : Measure α} {f : α → β}
     (hf : AEMeasurable f μ) : IsProbabilityMeasure (μ.map f) ↔ IsProbabilityMeasure μ :=
   ⟨fun _ ↦ isProbabilityMeasure_of_map hf, fun _ ↦ inferInstance⟩

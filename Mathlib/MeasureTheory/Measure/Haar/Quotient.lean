@@ -312,16 +312,17 @@ end normal
 
 section UnfoldingTrick
 
-variable {G : Type*} [Group G] [MeasurableSpace G] [TopologicalSpace G] [IsTopologicalGroup G]
+variable {G : Type*} [Group G] [mG : MeasurableSpace G] [TopologicalSpace G] [IsTopologicalGroup G]
   [BorelSpace G] {μ : Measure G} {Γ : Subgroup G}
 
 variable {𝓕 : Set G} (h𝓕 : IsFundamentalDomain Γ.op 𝓕 μ)
 include h𝓕
 
-variable [Countable Γ] [MeasurableSpace (G ⧸ Γ)] [BorelSpace (G ⧸ Γ)]
+variable [Countable Γ] [mQ : MeasurableSpace (G ⧸ Γ)] [BorelSpace (G ⧸ Γ)]
 
 local notation "μ_𝓕" => Measure.map (@QuotientGroup.mk G _ Γ) (μ.restrict 𝓕)
 
+variable {mG mQ} in
 /-- The `essSup` of a function `g` on the quotient space `G ⧸ Γ` with respect to the pushforward
   of the restriction, `μ_𝓕`, of a right-invariant measure `μ` to a fundamental domain `𝓕`, is the
   same as the `essSup` of `g`'s lift to the universal cover `G` with respect to `μ`. -/
@@ -339,6 +340,7 @@ lemma essSup_comp_quotientGroup_mk [μ.IsMulRightInvariant] {g : G ⧸ Γ → �
   congr 1
   exact QuotientGroup.mk_mul_of_mem x hγ
 
+variable {mG} in
 /-- Given a quotient space `G ⧸ Γ` where `Γ` is `Countable`, and the restriction,
   `μ_𝓕`, of a right-invariant measure `μ` on `G` to a fundamental domain `𝓕`, a set
   in the quotient which has `μ_𝓕`-measure zero, also has measure zero under the
@@ -368,6 +370,7 @@ lemma _root_.MeasureTheory.IsFundamentalDomain.absolutelyContinuous_map
 
 attribute [-instance] Quotient.instMeasurableSpace
 
+variable {mG mQ} in
 /-- This is a simple version of the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the
   integral of a function `f` on `G` with respect to a right-invariant measure `μ` is equal to the
   integral over the quotient `G ⧸ Γ` of the automorphization of `f`. -/
@@ -390,6 +393,7 @@ lemma QuotientGroup.integral_eq_integral_automorphize {E : Type*} [NormedAddComm
     exact ne_of_lt hf₁.2
 
 -- we can't use `to_additive`, because it tries to translate `*` into `+`
+variable {mG mQ} in
 /-- This is the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the integral of a
   function `f` on `G` times the lift to `G` of a function `g` on the quotient `G ⧸ Γ` with respect
   to a right-invariant measure `μ` on `G`, is equal to the integral over the quotient of the
@@ -424,10 +428,10 @@ end UnfoldingTrick
 
 section
 
-variable {G' : Type*} [AddGroup G'] [MeasurableSpace G'] [TopologicalSpace G']
+variable {G' : Type*} [AddGroup G'] {_ : MeasurableSpace G'} [TopologicalSpace G']
   [IsTopologicalAddGroup G'] [BorelSpace G'] {μ' : Measure G'} {Γ' : AddSubgroup G'}
   {𝓕' : Set G'} (h𝓕 : IsAddFundamentalDomain Γ'.op 𝓕' μ')
-  [Countable Γ'] [MeasurableSpace (G' ⧸ Γ')] [BorelSpace (G' ⧸ Γ')]
+  [Countable Γ'] {_ : MeasurableSpace (G' ⧸ Γ')} [BorelSpace (G' ⧸ Γ')]
 include h𝓕
 
 local notation "μ_𝓕" => Measure.map (@QuotientAddGroup.mk G' _ Γ') (μ'.restrict 𝓕')

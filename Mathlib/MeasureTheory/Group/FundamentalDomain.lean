@@ -604,7 +604,7 @@ end IsFundamentalDomain
 
 section FundamentalDomainMeasure
 
-variable (G) [Group G] [MulAction G α] [MeasurableSpace α]
+variable (G) [Group G] [MulAction G α] {_ : MeasurableSpace α}
   (μ : Measure α)
 
 local notation "α_mod_G" => MulAction.orbitRel G α
@@ -727,7 +727,7 @@ class AddQuotientMeasureEqMeasurePreimage (ν : Measure α := by volume_tac)
 
 end additive
 
-variable [Group G] [MulAction G α] [MeasurableSpace α]
+variable [Group G] [MulAction G α] [mα : MeasurableSpace α]
 
 local notation "α_mod_G" => MulAction.orbitRel G α
 
@@ -743,6 +743,7 @@ class QuotientMeasureEqMeasurePreimage (ν : Measure α := by volume_tac)
 attribute [to_additive]
   MeasureTheory.QuotientMeasureEqMeasurePreimage
 
+variable {mα} in
 @[to_additive addProjection_respects_measure]
 lemma IsFundamentalDomain.projection_respects_measure {ν : Measure α}
     (μ : Measure (Quotient α_mod_G)) [i : QuotientMeasureEqMeasurePreimage ν μ] {t : Set α}
@@ -784,6 +785,7 @@ theorem IsFundamentalDomain.measurePreserving_quotient_mk
 
 variable [SMulInvariantMeasure G α ν] [Countable G] [MeasurableConstSMul G α]
 
+variable {mα} in
 /-- Given a measure upstairs (i.e., on `α`), and a choice `s` of fundamental domain, there's always
 an artificial way to generate a measure downstairs such that the pair satisfies the
 `QuotientMeasureEqMeasurePreimage` typeclass. -/
@@ -795,6 +797,7 @@ lemma IsFundamentalDomain.quotientMeasureEqMeasurePreimage_quotientMeasure
     QuotientMeasureEqMeasurePreimage ν ((ν.restrict s).map π) where
   projection_respects_measure' t fund_dom_t := by rw [fund_dom_s.quotientMeasure_eq _ fund_dom_t]
 
+variable {mα} in
 /-- One can prove `QuotientMeasureEqMeasurePreimage` by checking behavior with respect to a single
 fundamental domain. -/
 @[to_additive /-- One can prove `AddQuotientMeasureEqMeasurePreimage` by checking behavior with

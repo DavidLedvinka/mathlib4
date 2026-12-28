@@ -64,7 +64,7 @@ open Filter hiding prod_eq map
 
 variable {α β γ : Type*}
 
-variable [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
+variable [mα : MeasurableSpace α] [mβ : MeasurableSpace β] [mγ : MeasurableSpace γ]
 variable {μ μ' : Measure α} {ν ν' : Measure β} {τ : Measure γ}
 
 /-- If `ν` is a finite measure, and `s ⊆ α × β` is measurable, then `x ↦ ν { y | (x, y) ∈ s }` is
@@ -107,12 +107,14 @@ theorem measurable_measure_prodMk_right {μ : Measure α} [SFinite μ] {s : Set 
     (hs : MeasurableSet s) : Measurable fun y => μ ((fun x => (x, y)) ⁻¹' s) :=
   measurable_measure_prodMk_left (measurableSet_swap_iff.mpr hs)
 
+variable {mβ} in
 theorem Measurable.map_prodMk_left [SFinite ν] :
     Measurable fun x : α => map (Prod.mk x) ν := by
   apply measurable_of_measurable_coe; intro s hs
   simp_rw [map_apply measurable_prodMk_left hs]
   exact measurable_measure_prodMk_left hs
 
+variable {mα} in
 theorem Measurable.map_prodMk_right {μ : Measure α} [SFinite μ] :
     Measurable fun y : β => map (fun x : α => (x, y)) μ := by
   apply measurable_of_measurable_coe; intro s hs
@@ -172,6 +174,7 @@ that the measure is always reasonable, we use the junk value `0` when `ν` is no
 @[no_expose] protected def prod (μ : Measure α) (ν : Measure β) : Measure (α × β) :=
   open scoped Classical in if SFinite ν then bind μ (fun x : α => map (Prod.mk x) ν) else 0
 
+variable {mα mβ} in
 lemma prod_eq_of_sfinite (μ : Measure α) (ν : Measure β) [hν : SFinite ν] :
     μ.prod ν = bind μ (fun x : α => map (Prod.mk x) ν) := by
   simp [Measure.prod, hν]
@@ -257,6 +260,7 @@ theorem _root_.MeasureTheory.measureReal_prod_prod (s : Set α) (t : Set β) :
     (μ.prod ν).real (s ×ˢ t) = μ.real s * ν.real t := by
   simp [measureReal_def]
 
+variable {mα mβ} in
 @[simp] lemma map_fst_prod : Measure.map Prod.fst (μ.prod ν) = (ν univ) • μ := by
   ext s hs
   simp [Measure.map_apply measurable_fst hs, ← prod_univ, mul_comm]
@@ -266,6 +270,7 @@ lemma _root_.MeasureTheory.measurePreserving_fst [IsProbabilityMeasure ν] :
     MeasurePreserving Prod.fst (μ.prod ν) μ :=
   ⟨measurable_fst, by rw [map_fst_prod, measure_univ, one_smul]⟩
 
+variable {mα mβ} in
 @[simp] lemma map_snd_prod : Measure.map Prod.snd (μ.prod ν) = (μ univ) • ν := by
   ext s hs
   simp [Measure.map_apply measurable_snd hs, ← univ_prod]
@@ -708,6 +713,7 @@ alias ⟨_, ext_prod₃'⟩ := ext_prod₃_iff'
 
 variable [SFinite μ]
 
+variable {mα mβ} in
 theorem prod_swap : map Prod.swap (μ.prod ν) = ν.prod μ := by
   have : sum (fun (i : ℕ × ℕ) ↦ map Prod.swap ((sfiniteSeq μ i.1).prod (sfiniteSeq ν i.2)))
        = sum (fun (i : ℕ × ℕ) ↦ map Prod.swap ((sfiniteSeq μ i.2).prod (sfiniteSeq ν i.1))) := by
@@ -773,6 +779,7 @@ lemma nullMeasurableSet_prod {s : Set α} {t : Set β} :
   rcases eq_or_ne (ν t) 0 with ht | ht; · simp [NullMeasurableSet.of_null, *]
   simp [*, nullMeasurableSet_prod_of_ne_zero]
 
+variable {mα mβ mγ} in
 theorem prodAssoc_prod [SFinite τ] :
     map MeasurableEquiv.prodAssoc ((μ.prod ν).prod τ) = μ.prod (ν.prod τ) := by
   have : sum (fun (p : ℕ × ℕ × ℕ) ↦
@@ -812,6 +819,7 @@ theorem restrict_prod_eq_prod_univ (s : Set α) :
   have : ν = ν.restrict Set.univ := Measure.restrict_univ.symm
   rw [this, Measure.prod_restrict, ← this]
 
+variable {mα} in
 theorem prod_dirac (y : β) : μ.prod (dirac y) = map (fun x => (x, y)) μ := by
   classical
   rw [← sum_sfiniteSeq μ, prod_sum_left, map_sum measurable_prodMk_right.aemeasurable]
@@ -821,6 +829,7 @@ theorem prod_dirac (y : β) : μ.prod (dirac y) = map (fun x => (x, y)) μ := by
   simp_rw [map_apply measurable_prodMk_right (hs.prod ht), mk_preimage_prod_left_eq_if, measure_if,
     dirac_apply' _ ht, ← indicator_mul_right _ fun _ => sfiniteSeq μ i s, Pi.one_apply, mul_one]
 
+variable {mβ} in
 theorem dirac_prod (x : α) : (dirac x).prod ν = map (Prod.mk x) ν := by
   classical
   rw [← sum_sfiniteSeq ν, prod_sum_right, map_sum measurable_prodMk_left.aemeasurable]
@@ -859,8 +868,9 @@ theorem zero_prod (ν : Measure β) : (0 : Measure α).prod ν = 0 := by
 @[simp]
 theorem prod_zero (μ : Measure α) : μ.prod (0 : Measure β) = 0 := by simp [Measure.prod]
 
+variable {mα mβ mγ} in
 /-- Version of `map_prod_map` for a.e. measurable maps. -/
-theorem map_prod_map_of_aemeasurable {δ} [MeasurableSpace δ] {f : α → β} {g : γ → δ}
+theorem map_prod_map_of_aemeasurable {δ} {_ : MeasurableSpace δ} {f : α → β} {g : γ → δ}
     (μa : Measure α) (μc : Measure γ) [SFinite μc] (hf : AEMeasurable f μa)
     (hg : AEMeasurable g μc) :
     (map f μa).prod (map g μc) = map (Prod.map f g) (μa.prod μc) := by
@@ -873,7 +883,8 @@ theorem map_prod_map_of_aemeasurable {δ} [MeasurableSpace δ] {f : α → β} {
   exact (measurable_prodMk_left.aemeasurable.map_map_of_aemeasurable hg).trans
     (ha.map_map_of_aemeasurable measurable_prodMk_left.aemeasurable).symm
 
-theorem map_prod_map {δ} [MeasurableSpace δ] {f : α → β} {g : γ → δ} (μa : Measure α)
+variable {mα mβ mγ} in
+theorem map_prod_map {δ} {_ : MeasurableSpace δ} {f : α → β} {g : γ → δ} (μa : Measure α)
     (μc : Measure γ) [SFinite μc] (hf : Measurable f) (hg : Measurable g) :
     (map f μa).prod (map g μc) = map (Prod.map f g) (μa.prod μc) :=
   map_prod_map_of_aemeasurable μa μc hf.aemeasurable hg.aemeasurable
@@ -890,9 +901,10 @@ end Measure
 
 namespace MeasurePreserving
 
-variable {δ : Type*} [MeasurableSpace δ] {μa : Measure α} {μb : Measure β} {μc : Measure γ}
+variable {δ : Type*} [mδ : MeasurableSpace δ] {μa : Measure α} {μb : Measure β} {μc : Measure γ}
   {μd : Measure δ}
 
+variable {mα mβ mγ mδ} in
 /-- Let `f : α → β` be a measure-preserving map.
 For a.e. all `a`, let `g a : γ → δ` be a measure-preserving map.
 Also suppose that `g` is measurable as a function of two arguments.
@@ -1183,6 +1195,7 @@ lemma fst_prod {ν : Measure β} [IsProbabilityMeasure ν] : (μ.prod ν).fst = 
   ext1 s hs
   rw [fst_apply hs, ← prod_univ, prod_prod, measure_univ, mul_one]
 
+variable {mα mβ mγ} in
 theorem fst_map_prodMk₀ {X : α → β} {Y : α → γ} {μ : Measure α}
     (hX : AEMeasurable X μ) (hY : AEMeasurable Y μ) :
     (μ.map fun a => (X a, Y a)).fst = μ.map X := by
@@ -1191,6 +1204,7 @@ theorem fst_map_prodMk₀ {X : α → β} {Y : α → γ} {μ : Measure α}
     Measure.map_apply_of_aemeasurable hX hs, ← prod_univ, mk_preimage_prod, preimage_univ,
     inter_univ]
 
+variable {mα mβ mγ} in
 theorem fst_map_prodMk {X : α → β} {Y : α → γ} {μ : Measure α} (hX : Measurable X)
     (hY : Measurable Y) : (μ.map fun a => (X a, Y a)).fst = μ.map X :=
   fst_map_prodMk₀ hX.aemeasurable hY.aemeasurable
@@ -1241,6 +1255,7 @@ lemma snd_prod [IsProbabilityMeasure μ] : (μ.prod ν).snd = ν := by
   ext1 s hs
   rw [snd_apply hs, ← univ_prod, prod_prod, measure_univ, one_mul]
 
+variable {mα mβ mγ} in
 theorem snd_map_prodMk₀ {X : α → β} {Y : α → γ} {μ : Measure α} (hX : AEMeasurable X μ)
     (hY : AEMeasurable Y μ) :
     (μ.map fun a => (X a, Y a)).snd = μ.map Y := by
@@ -1249,6 +1264,7 @@ theorem snd_map_prodMk₀ {X : α → β} {Y : α → γ} {μ : Measure α} (hX 
     Measure.map_apply_of_aemeasurable hY hs, ← univ_prod, mk_preimage_prod, preimage_univ,
     univ_inter]
 
+variable {mα mβ mγ} in
 theorem snd_map_prodMk {X : α → β} {Y : α → γ} {μ : Measure α} (hX : Measurable X)
     (hY : Measurable Y) :
     (μ.map fun a => (X a, Y a)).snd = μ.map Y :=
@@ -1264,10 +1280,12 @@ lemma snd_sum {ι : Type*} (μ : ι → Measure (α × β)) : (sum μ).snd = sum
 @[gcongr]
 theorem snd_mono {μ : Measure (α × β)} (h : ρ ≤ μ) : ρ.snd ≤ μ.snd := map_mono h measurable_snd
 
+variable {mα mβ} in
 @[simp] lemma fst_map_swap : (ρ.map Prod.swap).fst = ρ.snd := by
   rw [Measure.fst, Measure.map_map measurable_fst measurable_swap]
   rfl
 
+variable {mα mβ} in
 @[simp] lemma snd_map_swap : (ρ.map Prod.swap).snd = ρ.fst := by
   rw [Measure.snd, Measure.map_map measurable_snd measurable_swap]
   rfl

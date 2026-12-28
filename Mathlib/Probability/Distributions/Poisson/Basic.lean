@@ -70,7 +70,7 @@ instance (r : ℝ≥0) : IsProbabilityMeasure Po(r) :=
 section Integral
 
 variable {E : Type*} [NormedAddCommGroup E]
-variable {R : Type*} [NatCast R] [MeasurableSpace R]
+variable {R : Type*} [NatCast R] [mR : MeasurableSpace R]
 
 lemma integrable_poissonMeasure_iff {r : ℝ≥0} {f : ℕ → E} :
     Integrable f Po(r) ↔ Summable (fun n ↦ exp (-r) * r ^ n / (n)! * ‖f n‖) := by
@@ -107,6 +107,7 @@ lemma integral_poissonMeasure' [CompleteSpace E] {r : ℝ≥0} {f : ℕ → E}
     ∫ n, f n ∂Po(r) = ∑' n, (exp (-r) * r ^ n / (n)!) • f n :=
   (hasSum_integral_poissonMeasure hf).tsum_eq.symm
 
+variable {mR} in
 lemma integral_map_cast_poissonMeasure' [CompleteSpace E] [Countable R] [MeasurableSingletonClass R]
     {r : ℝ≥0} {f : R → E} (hf : Integrable f Po(R, r)) :
     ∫ x, f x ∂Po(R, r) = ∑' n, (exp (-r) * r ^ n / (n)!) • f n := by

@@ -1088,7 +1088,7 @@ lemma iIndepFun.cond [Finite ι] (hY : ∀ i, Measurable (Y i))
 
 section Monoid
 
-variable {M : Type*} [Monoid M] [MeasurableSpace M] [MeasurableMul₂ M]
+variable {M : Type*} [Monoid M] {_ : MeasurableSpace M} [MeasurableMul₂ M]
 
 @[to_additive]
 theorem IndepFun.map_mul_eq_map_mconv_map₀'

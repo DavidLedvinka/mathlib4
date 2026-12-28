@@ -55,7 +55,7 @@ open Filter hiding map
 
 open scoped ENNReal Pointwise MeasureTheory
 
-variable (G : Type*) [MeasurableSpace G]
+variable (G : Type*) [mG : MeasurableSpace G]
 variable [Group G] [MeasurableMul₂ G]
 variable (μ ν : Measure G) [SFinite ν] [SFinite μ] {s : Set G}
 
@@ -208,11 +208,13 @@ theorem measure_mul_right_null (y : G) : μ ((fun x => x * y) ⁻¹' s) = 0 ↔ 
 theorem measure_mul_right_ne_zero (h2s : μ s ≠ 0) (y : G) : μ ((fun x => x * y) ⁻¹' s) ≠ 0 :=
   (not_congr (measure_mul_right_null μ y)).mpr h2s
 
+variable {mG} in
 @[to_additive]
 theorem absolutelyContinuous_map_mul_right (g : G) : μ ≪ map (· * g) μ := by
   refine AbsolutelyContinuous.mk fun s hs => ?_
   rw [map_apply (measurable_mul_const g) hs, measure_mul_right_null]; exact id
 
+variable {mG} in
 @[to_additive]
 theorem absolutelyContinuous_map_div_left (g : G) : μ ≪ map (fun h => g / h) μ := by
   simp_rw [div_eq_mul_inv]

@@ -247,7 +247,7 @@ theorem exists_closed_cover_approximatesLinearOn_of_hasFDerivWithinAt [SecondCou
   simp -zeta only [K, hq, mem_inter_iff, hp, and_true]
   exact subset_closure hnz
 
-variable [MeasurableSpace E] (μ : Measure E) [IsAddHaarMeasure μ]
+variable [mE : MeasurableSpace E] (μ : Measure E) [IsAddHaarMeasure μ]
 
 open scoped Function -- required for scoped `on` notation
 
@@ -1122,6 +1122,7 @@ theorem lintegral_abs_det_fderiv_eq_addHaar_image₀ (hs : NullMeasurableSet s �
   intro x hx
   exact (hf' x (ts hx)).mono ts
 
+variable {mE} in
 /-- Change of variable formula for differentiable functions, set version: if a function `f` is
 injective and differentiable on a null measurable set `s`, then the pushforward of the measure with
 density `|(f' x).det|` on `s` is the Lebesgue measure on the image set. -/
@@ -1143,6 +1144,7 @@ theorem map_withDensity_abs_det_fderiv_eq_addHaar (hs : NullMeasurableSet s μ)
       (fun x hx => (hf' x hx.2).mono inter_subset_right) (hf.mono inter_subset_right),
     image_preimage_inter]
 
+variable {mE} in
 /-- Change of variable formula for differentiable functions, set version: if a function `f` is
 injective and differentiable on a measurable set `s`, then the pushforward of the measure with
 density `|(f' x).det|` on `s` is the Lebesgue measure on the image set. This version is expressed
@@ -1246,6 +1248,7 @@ lemma _root_.MeasurableEmbedding.withDensity_ofReal_comap_apply_eq_integral_abs_
     integral_image_eq_integral_abs_det_fderiv_smul μ hs hf' hf.injective.injOn]
   simp_rw [smul_eq_mul]
 
+variable {mE} in
 lemma _root_.MeasurableEquiv.withDensity_ofReal_map_symm_apply_eq_integral_abs_det_fderiv_mul
     (hs : MeasurableSet s) (f : E ≃ᵐ E)
     {g : E → ℝ} (hg : ∀ᵐ x ∂μ, x ∈ f '' s → 0 ≤ g x) (hg_int : IntegrableOn g (f '' s) μ)

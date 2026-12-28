@@ -61,7 +61,7 @@ theorem le_trim (hm : m ≤ m0) : μ s ≤ μ.trim hm s := by
   simp_rw [Measure.trim]
   exact @le_toMeasure_apply _ m _ _ _
 
-lemma trim_eq_map (hm : m ≤ m0) : μ.trim hm = @Measure.map _ _ _ m id μ := by
+lemma trim_eq_map (hm : m ≤ m0) : μ.trim hm = μ.map (mβ := m) id := by
   refine @Measure.ext α m _ _ (fun s hs ↦ ?_)
   rw [Measure.map_apply (measurable_id'' hm) hs, trim_measurableSet_eq hm hs, Set.preimage_id]
 
@@ -70,7 +70,7 @@ theorem trim_mono {ν : Measure α} (hm : m ≤ m0) (h : μ ≤ ν) : μ.trim hm
   simp [trim_eq_map hm, Measure.map_mono h (measurable_id'' hm)]
 
 lemma map_trim_comap {f : α → β} (hf : Measurable f) :
-    @Measure.map _ _ (mβ.comap f) _ f (μ.trim hf.comap_le) = μ.map f := by
+    (μ.trim hf.comap_le).map f = μ.map f := by
   ext s hs
   rw [Measure.map_apply hf hs, Measure.map_apply _ hs, trim_measurableSet_eq]
   · exact ⟨s, hs, rfl⟩

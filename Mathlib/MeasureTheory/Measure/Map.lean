@@ -92,7 +92,7 @@ we always have `map f 0 = 0`, and the push-forward of a probability measure is a
 probability measure. -/
 @[no_expose]
 noncomputable
-def map [MeasurableSpace α] [MeasurableSpace β] (f : α → β) (μ : Measure α) :
+def map {mα : MeasurableSpace α} [mβ : MeasurableSpace β] (f : α → β) (μ : Measure α) :
     Measure β :=
   if hf : AEMeasurable f μ
     then mapₗ (hf.mk f) μ
@@ -282,7 +282,8 @@ nonrec theorem map_apply (hf : MeasurableEmbedding f) (μ : Measure α) (s : Set
     μ.map f s ≤ μ.map f t := by gcongr
     _ = μ (f ⁻¹' s) := by rw [map_apply hf.measurable htm, hft, measure_toMeasurable]
 
-theorem map_injective (hf : MeasurableEmbedding f) : Function.Injective (Measure.map f) := by
+theorem map_injective (hf : MeasurableEmbedding f) :
+    Function.Injective (Measure.map f : Measure α → Measure β) := by
   intro μ ν h
   ext s hs
   rw [← Set.preimage_image_eq s hf.injective, ← hf.map_apply, ← hf.map_apply]
@@ -296,7 +297,7 @@ namespace MeasurableEquiv
 
 open Equiv MeasureTheory MeasureTheory.Measure
 
-variable {_ : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
+variable {_ : MeasurableSpace α} {_ : MeasurableSpace β} {μ : Measure α} {ν : Measure β}
 
 /-- If we map a measure along a measurable equivalence, we can compute the measure on all sets
   (not just the measurable ones). -/
@@ -311,7 +312,8 @@ theorem map_symm_map (e : α ≃ᵐ β) : (μ.map e).map e.symm = μ := by
 theorem map_map_symm (e : α ≃ᵐ β) : (ν.map e.symm).map e = ν := by
   simp [map_map e.measurable e.symm.measurable]
 
-theorem map_measurableEquiv_injective (e : α ≃ᵐ β) : Injective (Measure.map e) := by
+theorem map_measurableEquiv_injective (e : α ≃ᵐ β) :
+    Injective (Measure.map e : Measure α → Measure β) := by
   intro μ₁ μ₂ hμ
   apply_fun Measure.map e.symm at hμ
   simpa [map_symm_map e] using hμ

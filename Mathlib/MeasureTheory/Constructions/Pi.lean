@@ -124,7 +124,7 @@ end OuterMeasure
 
 namespace Measure
 
-variable [∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i))
+variable [mα : ∀ i, MeasurableSpace (α i)] (μ : ∀ i, Measure (α i))
 
 section Tprod
 
@@ -373,6 +373,7 @@ theorem quasiMeasurePreserving_eval (i : ι) :
   refine ⟨(measurable_pi_apply i).aemeasurable, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
   rw [map_apply (measurable_pi_apply i) hs, pi_eval_preimage_null μ h2s]
 
+variable {mα} in
 lemma pi_map_eval [DecidableEq ι] (i : ι) :
      (Measure.pi μ).map (Function.eval i) = (∏ j ∈ Finset.univ.erase i, μ j Set.univ) • (μ i) := by
   ext s hs
@@ -384,7 +385,8 @@ lemma pi_map_eval [DecidableEq ι] (i : ι) :
   simp [Function.update, Finset.ne_of_mem_erase hj]
 
 lemma pi_map_pi {X Y : ι → Type*} {mX : ∀ i, MeasurableSpace (X i)} {μ : (i : ι) → Measure (X i)}
-    [∀ i, MeasurableSpace (Y i)] {f : (i : ι) → X i → Y i} [hμ : ∀ i, SigmaFinite ((μ i).map (f i))]
+    {_ : ∀ i, MeasurableSpace (Y i)} {f : (i : ι) → X i → Y i}
+    [hμ : ∀ i, SigmaFinite ((μ i).map (f i))]
     (hf : ∀ i, AEMeasurable (f i) (μ i)) :
     (Measure.pi μ).map (fun x i ↦ (f i (x i))) = Measure.pi (fun i ↦ (μ i).map (f i)) := by
   have (i : ι) := (hμ i).of_map _ (hf i)
@@ -449,7 +451,7 @@ theorem ae_eq_set_pi {I : Set ι} {s t : ∀ i, Set (α i)} (h : ∀ i ∈ I, s 
   (ae_subset_pi fun i hi => (h i hi).subset).antisymm
     (ae_subset_pi fun i hi => (h i hi).symm.subset)
 
-lemma pi_map_piOptionEquivProd {β : Option ι → Type*} [∀ i, MeasurableSpace (β i)]
+lemma pi_map_piOptionEquivProd {β : Option ι → Type*} {_ : ∀ i, MeasurableSpace (β i)}
     (μ : (i : Option ι) → Measure (β i)) [∀ (i : Option ι), SigmaFinite (μ i)] :
     ((Measure.pi fun i ↦ μ (some i)).prod (μ none)).map
       (MeasurableEquiv.piOptionEquivProd β).symm = Measure.pi μ := by
@@ -745,7 +747,7 @@ theorem volume_measurePreserving_piCongrLeft (α : ι → Type*) (f : ι' ≃ ι
     MeasurePreserving (MeasurableEquiv.piCongrLeft α f) volume volume :=
   measurePreserving_piCongrLeft (fun _ ↦ volume) f
 
-lemma Measure.pi_map_piCongrLeft (e : ι ≃ ι') {β : ι' → Type*} [∀ i, MeasurableSpace (β i)]
+lemma Measure.pi_map_piCongrLeft (e : ι ≃ ι') {β : ι' → Type*} {_ : ∀ i, MeasurableSpace (β i)}
     (μ : (i : ι') → Measure (β i)) [∀ i, SigmaFinite (μ i)] :
     (Measure.pi fun i ↦ μ (e i)).map (MeasurableEquiv.piCongrLeft (fun i ↦ β i) e) =
       Measure.pi μ :=

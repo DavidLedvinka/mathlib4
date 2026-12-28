@@ -18,11 +18,14 @@ namespace MeasureTheory
 
 open Set Filter ENNReal SimpleFunc
 
-variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β}
+variable {α β : Type*} [mα : MeasurableSpace α] [mβ : MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β}
 
 section Map
 
 open Measure
+
+variable {mα mβ}
 
 theorem lintegral_map {f : β → ℝ≥0∞} {g : α → β} (hf : Measurable f)
     (hg : Measurable g) : ∫⁻ a, f a ∂map g μ = ∫⁻ a, f (g a) ∂μ := by
@@ -67,12 +70,15 @@ theorem setLIntegral_map {f : β → ℝ≥0∞} {g : α → β} {s : Set β}
     ∫⁻ y in s, f y ∂map g μ = ∫⁻ x in g ⁻¹' s, f (g x) ∂μ := by
   rw [restrict_map hg hs, lintegral_map hf hg]
 
+variable [mα] [mβ]
+
 theorem lintegral_indicator_const_comp {f : α → β} {s : Set β}
     (hf : Measurable f) (hs : MeasurableSet s) (c : ℝ≥0∞) :
     ∫⁻ a, s.indicator (fun _ => c) (f a) ∂μ = c * μ (f ⁻¹' s) := by
   rw [← lintegral_map (measurable_const.indicator hs) hf, lintegral_indicator_const hs,
     Measure.map_apply hf hs]
 
+variable {mα mβ} in
 /-- If `g : α → β` is a measurable embedding and `f : β → ℝ≥0∞` is any function (not necessarily
 measurable), then `∫⁻ a, f a ∂(map g μ) = ∫⁻ a, f (g a) ∂μ`. Compare with `lintegral_map` which
 applies to any measurable `g : α → β` but requires that `f` is measurable as well. -/
@@ -88,6 +94,7 @@ theorem _root_.MeasurableEmbedding.lintegral_map {g : α → β}
     refine lintegral_mono_ae (hg.ae_map_iff.2 <| Eventually.of_forall fun x => ?_)
     exact (extend_apply _ _ _ _).trans_le (hf₀ _)
 
+variable {mα mβ} in
 /-- The `lintegral` transforms appropriately under a measurable equivalence `g : α ≃ᵐ β`.
 (Compare `lintegral_map`, which applies to a wider class of functions `g : α → β`, but requires
 measurability of the function being integrated.) -/

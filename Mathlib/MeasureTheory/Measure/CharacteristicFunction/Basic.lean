@@ -225,7 +225,7 @@ lemma charFun_map_mul_comp {X : Type*} {mX : MeasurableSpace X} {μ : Measure X}
     charFun (μ.map (fun x ↦ r * (f x))) t = charFun (μ.map f) (r * t) :=
   charFun_map_smul_comp hf r t
 
-variable {E : Type*} [MeasurableSpace E] {μ ν : Measure E} {t : E}
+variable {E : Type*} [mE : MeasurableSpace E] {μ ν : Measure E} {t : E}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 @[simp]
@@ -233,6 +233,7 @@ lemma charFun_dirac [MeasurableSingletonClass E] {x : E} (t : E) :
     charFun (Measure.dirac x) t = cexp (⟪x, t⟫ * I) := by
   rw [charFun_apply, integral_dirac]
 
+variable {mE} in
 lemma charFun_map_add_const [BorelSpace E] (r t : E) :
     charFun (μ.map (· + r)) t = charFun μ t * cexp (⟪r, t⟫ * I) := by
   rw [charFun_apply, charFun_apply, integral_map (by fun_prop) (by fun_prop),
@@ -244,6 +245,7 @@ lemma charFun_map_add_const [BorelSpace E] (r t : E) :
   simp only [ofReal_add]
   ring
 
+variable {mE} in
 lemma charFun_map_const_add [BorelSpace E] (r t : E) :
     charFun (μ.map (r + ·)) t = charFun μ t * cexp (⟪r, t⟫ * I) := by
   simp_rw [add_comm r]
