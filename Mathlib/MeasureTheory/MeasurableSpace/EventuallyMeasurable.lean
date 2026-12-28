@@ -92,7 +92,7 @@ section EventuallyMeasurable
 
 open Function
 
-variable (m l) {β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
+variable (m l) {β γ : Type*}
 
 /-- We say a function is `EventuallyMeasurable` with respect to a given
 σ-algebra `m` and σ-filter `l` if the preimage of any measurable set is equal to some
@@ -100,15 +100,16 @@ variable (m l) {β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
 Warning: This is not always the same as being equal to some `m`-measurable function modulo `l`.
 In general it is weaker. See `Measurable.eventuallyMeasurable_of_eventuallyEq`.
 *TODO*: Add lemmas about when these are equivalent. -/
-def EventuallyMeasurable (f : α → β) : Prop := @Measurable _ _ (eventuallyMeasurableSpace m l) _ f
+def EventuallyMeasurable [MeasurableSpace β] (f : α → β) : Prop :=
+  @Measurable _ _ (eventuallyMeasurableSpace m l) _ f
 
-variable {m l} {f g : α → β} {h : β → γ}
+variable {m l} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
+  {f g : α → β} {h : β → γ}
 
 theorem Measurable.eventuallyMeasurable (hf : Measurable f) : EventuallyMeasurable m l f :=
   hf.le le_eventuallyMeasurableSpace
 
-omit [MeasurableSpace β] in
-theorem EventuallyMeasurable.comp {mβ : MeasurableSpace β}
+theorem EventuallyMeasurable.comp
     (hh : EventuallyMeasurable mβ (l.map f) h) (hf : EventuallyMeasurable m l f) :
     EventuallyMeasurable m l (h ∘ f) := by
   intro s hs
