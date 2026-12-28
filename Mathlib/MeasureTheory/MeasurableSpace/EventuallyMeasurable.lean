@@ -92,7 +92,7 @@ section EventuallyMeasurable
 
 open Function
 
-variable (m l) {β γ : Type*} [mβ : MeasurableSpace β] [MeasurableSpace γ]
+variable (m l) {β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
 
 /-- We say a function is `EventuallyMeasurable` with respect to a given
 σ-algebra `m` and σ-filter `l` if the preimage of any measurable set is equal to some
@@ -107,15 +107,11 @@ variable {m l} {f g : α → β} {h : β → γ}
 theorem Measurable.eventuallyMeasurable (hf : Measurable f) : EventuallyMeasurable m l f :=
   hf.le le_eventuallyMeasurableSpace
 
-theorem EventuallyMeasurable.comp (hh : EventuallyMeasurable mβ (l.map f) h)
+theorem EventuallyMeasurable.comp (hh : EventuallyMeasurable inferInstance (l.map f) h)
     (hf : EventuallyMeasurable m l f) : EventuallyMeasurable m l (h ∘ f) := by
   intro s hs
   obtain ⟨t, ht, hst⟩ := hh hs
   exact EventuallyMeasurableSet.congr (hf ht) (eventually_map.mp hst.mem_iff).set_eq
-
-theorem EventuallyMeasurable.comp_measurable (hh : EventuallyMeasurable mβ (l.map f) h)
-    (hf : Measurable f) : EventuallyMeasurable m l (h ∘ f) :=
-  hh.comp hf.eventuallyMeasurable
 
 theorem Measurable.comp_eventuallyMeasurable (hh : Measurable h) (hf : EventuallyMeasurable m l f) :
     EventuallyMeasurable m l (h ∘ f) :=
